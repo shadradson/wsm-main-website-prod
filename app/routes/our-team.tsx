@@ -73,6 +73,36 @@ export default function OurTeam() {
 		<>
 			<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageSchema) }} />
 			<OurTeamHero />
+			{/* Mission first, then the team. Each band's text color is the background of the section below it. */}
+			<Transition
+				type="text"
+				text="OUR"
+				textpos="bot"
+				textcolor="#036588"
+				bgtop="#111412"
+			/>
+			<Transition
+				type="text"
+				text="MISSION"
+				textpos="bot"
+				textcolor="#F3F4F6"
+				bgtop="#036588"
+			/>
+			<MissionValues />
+			<Transition
+				type="text"
+				text="OUR"
+				textpos="bot"
+				textcolor="#036588"
+				bgtop="#F3F4F6"
+			/>
+			<Transition
+				type="text"
+				text="TEAM"
+				textpos="bot"
+				textcolor="#111412"
+				bgtop="#036588"
+			/>
 			<TeamGrid />
 
 			<Transition
@@ -105,21 +135,6 @@ export default function OurTeam() {
 				imageCaption="A Salesforce partner since 2023"
 				imageShadow="true"
 			/>
-			<Transition
-				type="text"
-				text="OUR"
-				textpos="bot"
-				textcolor="#000"
-				bgtop="#D1D5DB"
-			/>
-			<Transition
-				type="text"
-				text="MISSION"
-				textpos="bot"
-				textcolor="#F3F4F6"
-				bgtop="#000"
-			/>
-			<MissionValues />
 		</>
 	);
 }
