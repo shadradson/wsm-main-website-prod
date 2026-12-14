@@ -7,7 +7,7 @@ import { buildMeta, SITE_URL } from "~/lib/seo";
 
 const TITLE = "Contact We Summit Mountains | Free Consultation | Dallas, TX";
 const DESCRIPTION =
-	"Get in touch with We Summit Mountains for a free consultation. Salesforce implementation, AI consulting & custom software experts based in Dallas, Texas.";
+	"Get in touch with We Summit Mountains for a free consultation. Salesforce consulting, AI consulting & custom software experts based in Dallas, Texas.";
 
 export function meta({}: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/contact" });
@@ -207,20 +207,11 @@ function ContactContent() {
 										className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all bg-white"
 									>
 										<option value="">Select a service</option>
-										<option value="salesforce">
-											Salesforce Implementation
-										</option>
-										<option value="crm">
-											Cloud CRM Solutions
-										</option>
-										<option value="integration">
-											System Integrations
-										</option>
-										<option value="ai">AI Consulting</option>
-										<option value="custom">
-											Custom Software Development
-										</option>
-										<option value="other">Other</option>
+										<option value="Salesforce Consulting">Salesforce Consulting</option>
+										<option value="AI Consulting">AI Consulting</option>
+										<option value="System Integration">System Integration</option>
+										<option value="Fractional CTO">Fractional CTO</option>
+										<option value="Other">Other</option>
 									</select>
 								</div>
 
@@ -278,6 +269,25 @@ function ContactContent() {
 												<p className="text-gray-600 text-sm">
 													Dallas, Texas
 												</p>
+											</div>
+										</div>
+
+										<div className="flex items-start gap-4">
+											<div className="w-10 h-10 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center flex-shrink-0">
+												<svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+													<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+												</svg>
+											</div>
+											<div>
+												<p className="font-medium text-gray-900">
+													Email
+												</p>
+												<a
+													href="mailto:info@wesummitmountains.com"
+													className="text-brand-blue text-sm hover:underline"
+												>
+													info@wesummitmountains.com
+												</a>
 											</div>
 										</div>
 
