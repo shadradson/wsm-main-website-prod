@@ -268,6 +268,15 @@ export default function Home() {
 function HeroSection() {
 	return (
 		<div id="home-hero" className="splash1">
+			{/* Salesforce Partner badge, top right of the hero, below the menu bar. It is part of the hero, so it scrolls away with it.
+			    Salesforce branding rules: 80px minimum width, no shadow, recolor or other change, and clear space around it. */}
+			<img
+				id="home-partner-badge"
+				src="/images/Salesforce_Partner_cert_shield.svg"
+				alt="Salesforce Partner"
+				className="absolute z-10 top-20 right-4 lg:top-28 lg:right-8 w-20 lg:w-28 h-auto"
+			/>
+
 			{/* Layer 1: Sky gradient */}
 			<div className="paralayer botlay lay1">
 				<div className="splash1_gradient_sky" />
