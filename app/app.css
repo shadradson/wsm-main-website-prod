@@ -1290,6 +1290,33 @@ img.footer_hillside_img {
 	bottom: 0;
 }
 
+/* Phone: the logo and links get their own dark band under the mountain art (the band is the hillside color),
+   so no text sits on the bright part of the mountain. The art layers end 6rem inside the top of the band, where
+   the band is see-through, so the logo sits close under the hillside colors. */
+@media screen and (max-width: 639px) {
+	.footer_bottom_box {
+		position: relative;
+		height: 27rem;
+		background: linear-gradient(to bottom, transparent 6rem, #051B2F 6rem);
+	}
+	#main-footer .footer_parallax_layer {
+		bottom: 21rem;
+	}
+	/* The footer is taller here, so the scroll animation ends before the page does. Hold its last frame
+	   to the end of the page; without this the mountain jumps back up when the animation ends. */
+	#main-footer .footer_parallax_layer {
+		animation-fill-mode: both;
+	}
+	/* Ends higher than footer_paralayer_mountain_mobile (35vh), so the mountain stands above the tree line and behind the button at the end of the page. */
+	#main-footer .footer_mountains_anim {
+		animation-name: footer_paralayer_mountain_phone;
+	}
+}
+@keyframes footer_paralayer_mountain_phone {
+	0% { transform: translateY(-80vh); }
+	100% { transform: translateY(8vh); }
+}
+
 /*>>>>>>>>>>>>>>>>>>>>>>>>>  <<<<<<<<<<<<<<<<<<<<<<<<<*/
 /*>>>>>>>>>>>>>>>>>>>>>>>>> Articles <<<<<<<<<<<<<<<<<<<<<<<<<*/
 /*>>>>>>>>>>>>>>>>>>>>>>>>> COLORS <<<<<<<<<<<<<<<<<<<<<<<<<*/
