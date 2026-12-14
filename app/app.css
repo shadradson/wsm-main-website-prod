@@ -260,7 +260,8 @@ pre.mermaid {
 	animation-timeline: view();
 	animation-range-start: 90vh;
 	animation-range-end: 260vh;
-	z-index: 5;
+	/* Above lay3 (the headline and buttons, z-index 6), so GET passes in front of the buttons on scroll. The layer has pointer-events-none, so the buttons still take clicks. */
+	z-index: 7;
 }
 
 .lay6 {

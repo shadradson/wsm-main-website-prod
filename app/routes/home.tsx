@@ -278,7 +278,7 @@ function HeroSection() {
 				id="home-partner-badge"
 				src="/images/Salesforce_Partner_cert_shield.svg"
 				alt="Salesforce Partner"
-				className="absolute z-10 top-20 right-4 lg:top-28 lg:right-8 w-20 lg:w-28 h-auto"
+				className="absolute z-10 top-16 right-4 lg:top-22 lg:right-8 w-20 lg:w-28 h-auto"
 			/>
 
 			{/* Layer 1: Sky gradient */}
@@ -313,7 +313,7 @@ function HeroSection() {
 					<div className="blurb_outer textcenter max-w-2xl mx-auto">
 						<h2 className="">We build the AI automated systems that generate sales, close deals, and help you scale.</h2>
 					</div>
-					<div id="home-call-to-action" className="flex flex-row gap-0 z-1000">
+					<div id="home-call-to-action" className="flex flex-row flex-wrap justify-center gap-0 z-1000 whitespace-nowrap">
 						<SimpleButton button_text="WHAT WE DO" link="/expertise" theme="dark" type="rounded"/>
 						<SimpleButton button_text="LET'S TALK" link="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD" type="rounded" theme="blue"/>
 					</div>
