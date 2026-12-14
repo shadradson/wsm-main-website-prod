@@ -8,12 +8,13 @@ import ArticleCardSection from "~/components/ArticleCardSection";
 import CsatCardSection from "~/components/CsatCardSection";
 import SimpleButton from "~/components/SimpleButton";
 import type { Article, CsatSurvey } from "~/lib/types";
+import { WEBSITE_CSAT_SURVEYS_SQL } from "~/lib/csatSurveys.server";
 
 import { buildMeta, SITE_URL, SITE_LOGO, OG_IMAGE } from "~/lib/seo";
 
 const TITLE = "We Summit Mountains | Salesforce & AI Consulting | Dallas, TX";
 const DESCRIPTION =
-	"Salesforce implementation, AI consulting & CTO services in Dallas, TX. We Summit Mountains turns complex technology challenges into your competitive advantage.";
+	"Salesforce consulting, AI consulting & fractional CTO in Dallas, TX. We Summit Mountains turns complex technology challenges into your competitive advantage.";
 
 export function meta({ }: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/" });
@@ -22,7 +23,7 @@ export function meta({ }: Route.MetaArgs) {
 export async function loader({ context }: Route.LoaderArgs) {
 	const db = context.cloudflare.env.DB;
 
-	const [{ results: testimonialResults }, { results: csatResults }] = await Promise.all([
+	const [{ results: testimonialResults }, { results: csatResults }, csatAverage] = await Promise.all([
 		db.prepare(
 			`SELECT sf_id, name, subtitle, short_description,
 				subcategory, vertical_product, splash_image_url,
@@ -34,25 +35,48 @@ export async function loader({ context }: Route.LoaderArgs) {
 			ORDER BY article_order ASC
 			LIMIT 6`
 		).all<Article>(),
+		db.prepare(WEBSITE_CSAT_SURVEYS_SQL).all<CsatSurvey>(),
+		// Average star rating over every synced CSAT survey that has a rating
 		db.prepare(
-			`SELECT cs.sf_id, cs.name, cs.account_name, cs.first_name, cs.last_name, cs.title,
-				cs.star_rating, cs.refer_likelihood, cs.website_testimonial_blurb,
-				cs.permission_for_website, cs.csat_date,
-				ar.parent_or_primary_id AS testimonial_article_id
-			FROM csat_surveys cs
-			LEFT JOIN article_references ar
-				ON ar.csat_survey_id = cs.sf_id
-				AND ar.parent_relationship_type = 'Testimonial'
-			WHERE cs.permission_for_website = 1
-			ORDER BY cs.csat_date DESC
-			LIMIT 16`
-		).all<CsatSurvey>(),
+			`SELECT AVG(star_rating) AS avg_rating, COUNT(star_rating) AS rating_count
+			FROM csat_surveys
+			WHERE star_rating IS NOT NULL`
+		).first<{ avg_rating: number | null; rating_count: number }>(),
 	]);
+
+	// Read separately and guarded: the home page still renders when the
+	// site_stats table does not exist yet (migration 0011 not applied).
+	let customerCount: number | null = null;
+	try {
+		const row = await db.prepare(
+			"SELECT value FROM site_stats WHERE key = 'customer_count'"
+		).first<{ value: number }>();
+		customerCount = row?.value ?? null;
+	} catch {
+		customerCount = null;
+	}
 
 	return {
 		testimonials: testimonialResults ?? [],
 		csatSurveys: csatResults ?? [],
+		csatScore: formatCsatScore(csatAverage?.avg_rating ?? null),
+		customerCount: formatCustomerCount(customerCount),
 	};
+}
+
+// One decimal place, with a whole number shown without ".0" (5 / 5, 4.9 / 5).
+// Returns null when no survey has a rating, so the tile is left out.
+function formatCsatScore(average: number | null): string | null {
+	if (average == null) return null;
+	const rounded = Math.round(average * 10) / 10;
+	return `${Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1)} / 5`;
+}
+
+// Rounds down to the ten and adds a plus sign (72 shows as 70+).
+// Returns null under ten or with no number, so the tile is left out.
+function formatCustomerCount(count: number | null): string | null {
+	if (count == null || count < 10) return null;
+	return `${Math.floor(count / 10) * 10}+`;
 }
 
 const localBusinessSchema = {
@@ -77,11 +101,11 @@ const localBusinessSchema = {
 		"@type": "OfferCatalog",
 		name: "Consulting Services",
 		itemListElement: [
-			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Salesforce Implementation" } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Salesforce Consulting" } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Consulting" } },
-			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "CTO Fractional Services" } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Fractional CTO" } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud CRM Solutions" } },
-			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "System Integrations" } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "System Integration" } },
 		],
 	},
 };
@@ -95,7 +119,7 @@ const homeFaqSchema = {
 			name: "What services does We Summit Mountains offer?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "We Summit Mountains offers Salesforce implementation, AI consulting, CTO fractional services, cloud CRM solutions, system integrations, and custom software development for businesses across the United States.",
+				text: "We Summit Mountains offers Salesforce consulting, AI consulting, fractional CTO, cloud CRM solutions, system integration, and custom software development for businesses across the United States.",
 			},
 		},
 		{
@@ -111,7 +135,7 @@ const homeFaqSchema = {
 			name: "How experienced is the We Summit Mountains team?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Our team includes certified Salesforce professionals with 14+ years of combined experience in the Salesforce ecosystem. Every developer is Salesforce Certified, and our Solution Architects have deep expertise in enterprise implementations.",
+				text: "Our team includes certified Salesforce professionals with 25+ years of combined experience in the Salesforce ecosystem. Every developer is Salesforce Certified, and our Solution Architects have deep expertise in enterprise implementations.",
 			},
 		},
 		{
@@ -126,7 +150,7 @@ const homeFaqSchema = {
 };
 
 export default function Home() {
-	const { testimonials, csatSurveys } = useLoaderData<typeof loader>();
+	const { testimonials, csatSurveys, csatScore, customerCount } = useLoaderData<typeof loader>();
 
 	return (
 		<>
@@ -138,21 +162,19 @@ export default function Home() {
 				type="text"
 				text="CLIMBING"
 				textpos="top"
-				textcolor="#111"
+				textcolor="#101622"
 				bgbottom="#fff"
 			/>
 
-			<StatsSection
-				tag="STATS"
-				theme="dark2"
-				dots="true"
-				stats={[
-					{ value: "2023", label: "Founded" },
-					{ value: "5 / 5", label: "CSAT Score" },
-					{ value: "100+", label: "Projects Delivered" },
-					{ value: "30+", label: "Certifications" },
-					{ value: "USA", label: "Located" },
-				]}
+			<CsatCardSection
+				surveys={csatSurveys}
+				title1="WHAT OUR"
+				title2="CLIENTS SAY"
+				subtitle="Real feedback from the people at the tops of their mountains."
+				id="home-csat"
+				dots={true}
+				multiLineTitles={false}
+				theme="dark"
 			/>
 			<ServicesOverview />
 			
@@ -172,7 +194,7 @@ export default function Home() {
 				textcolor="black"
 				bgtop="#BEE2EE"
 			/>
-			<WhyWorkWithUs />
+			<WhyWorkWithUs csatScore={csatScore} customerCount={customerCount} />
 			{/*<SplashSection
 				title="WHY YOU SHOULD CHOOSE US"
 				//subtitle=""
@@ -225,15 +247,18 @@ export default function Home() {
 				/>
 			)*/}
 
-			<CsatCardSection
-				surveys={csatSurveys}
-				title1="WHAT OUR"
-				title2="CLIENTS SAY"
-				subtitle="Real feedback from the people at the tops of their mountains."
-				id="home-csat"
-				dots={true}
-				multiLineTitles={false}
-				theme="dark"
+			<StatsSection
+				theme="dark2"
+				dots="true"
+				singleRow
+				stats={[
+					{ value: "2023", label: "Founded" },
+					{ value: "100%", label: "US Based" },
+					{ value: "500+", label: "Solutions Delivered" },
+					...(customerCount ? [{ value: customerCount, label: "Customers" }] : []),
+					...(csatScore ? [{ value: csatScore, label: "CSAT Score" }] : []),
+					{ value: "30+", label: "Certifications" },
+				]}
 			/>
 
 		</>
@@ -269,7 +294,7 @@ function HeroSection() {
 					</div>*/}
 					<div className="px-8 py-4">
 						<h1 className="text-[#ddddee] text-3xl text-center md:text-4xl lg:text-6xl font-semibold max-w-4xl mx-auto">
-							Your AI and Software growth partners.
+							Your AI and Software growth partner.
 						</h1>
 					</div>
 					<div className="blurb_outer textcenter max-w-2xl mx-auto">
@@ -277,7 +302,7 @@ function HeroSection() {
 					</div>
 					<div id="home-call-to-action" className="flex flex-row gap-0 z-1000">
 						<SimpleButton button_text="WHAT WE DO" link="/expertise" theme="dark" type="rounded"/>
-						<SimpleButton button_text="LET'S TALK" link="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD" type="rounded" theme="light"/>
+						<SimpleButton button_text="LET'S TALK" link="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD" type="rounded" theme="blue"/>
 					</div>
 				</div>
 			</div>
@@ -328,8 +353,20 @@ function HeroSection() {
 function ServicesOverview() {
 	const services = [
 		{
+			title: "Salesforce Consulting",
+			description: "Scalable Salesforce solutions tailored to your business.",
+			href: "/mountain-guide-services",
+			alt_text: "Learn about our Salesforce consulting successes",
+			icon: (
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+				</svg>
+			),
+			button_text: "IMPLEMENT SALESFORCE",
+		},
+		{
 			title: "AI Consulting",
-			description: "Strategic Artificial Intelligence Implementation. We know AI",
+			description: "Strategic Artificial Intelligence Implementation. We know AI.",
 			href: "/ai-consulting",
 			alt_text: "Learn about our AI consulting services",
 			icon: (
@@ -340,31 +377,7 @@ function ServicesOverview() {
 			button_text: "LEARN ABOUT AI",
 		},
 		{
-			title: "CTO Fractional Services",
-			description: "We provide strategic CTO guidance to fast track your business goals.",
-			href: "/fractional-cto-services",
-			alt_text: "Learn about our fractional CTO partnerships",
-			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-				</svg>
-			),
-			button_text: "HOW WE GROW YOUR BUSINESS",
-		},
-		{
-			title: "Salesforce Implementation",
-			description: "Scalable Salesforce solutions tailored to your business.",
-			href: "/mountain-guide-services",
-			alt_text: "Learn about our Salesforce implementation successes",
-			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-				</svg>
-			),
-			button_text: "IMPLEMENT SALESFORCE",
-		},
-		{
-			title: "System Integrations",
+			title: "System Integration",
 			description: "Robust integrations that eliminate data silos and automate workflows.",
 			href: "/system-integration-services",
 			alt_text: "Learn about how we connect your systems",
@@ -375,17 +388,30 @@ function ServicesOverview() {
 			),
 			button_text: "CONNECT EVERYTHING",
 		},
+		{
+			title: "Fractional CTO",
+			description: "We provide strategic CTO guidance to fast track your business goals.",
+			href: "/fractional-cto-services",
+			alt_text: "Learn about our fractional CTO partnerships",
+			icon: (
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+				</svg>
+			),
+			button_text: "HOW WE GROW YOUR BUSINESS",
+		},
 	];
 
+	// The section starts at the dark blue of the reviews section above (it was #111, the color of the stats section that used to be above), so the two join with no line.
 	return (
-		<section id="home-services" className="bg-gradient-to-b from-[#111] to-wsm-cliff">
+		<section id="home-services" className="bg-gradient-to-b from-wsm-dark to-wsm-cliff">
 			<div className="py-20 lg:py-28 flex flex-row">
 				<div className="flex-1 pattern-bg-dots"></div>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<SectionHeaderText
 						title1="WHAT"
 						title2="WE DO"
-						subtitle="We combine technical expertise with a collaborative approach to deliver solutions that enable operational excellence and sustainable success."
+						subtitle="We build, connect, and automate the systems and processes that run your business."
 						theme="dark"
 						horzAlign="left"
 					/>
@@ -430,43 +456,51 @@ function ServicesOverview() {
 
 
 
-function WhyWorkWithUs() {
+function WhyWorkWithUs({ csatScore, customerCount }: { csatScore: string | null; customerCount: string | null }) {
+	// The numbers come from the same loader values as the stats section.
+	const record =
+		"500+ solutions delivered" +
+		(customerCount ? ` for ${customerCount} companies` : "") +
+		" since 2023" +
+		(csatScore ? `, with a ${csatScore.replace(" / ", " out of ")} client rating` : "") +
+		". Our work comes with a satisfaction guarantee.";
 	const reasons = [
 		{
-			title: "We Are Experienced",
-			description: "We have been automating systems, integrating AI, and delivering innovative solutions over 100 projects since 2020",
-			href: "/ai-consulting",
-			alt_text: "Learn about our AI consulting services",
+			title: "We Learn Your Business",
+			description: "The longer we work together, the better we know how your business runs. Our advice gets sharper and our work gets faster.",
 			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" />
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
 				</svg>
 			),
-			button_text: "LEARN ABOUT AI",
 		},
 		{
-			title: "We Are Certified",
-			description: "30 team certifications prove our capabilities and deep knowledge of systems. We strive for excellence, and it shows.",
-			href: "/fractional-cto-services",
-			alt_text: "Learn about our fractional CTO partnerships",
+			title: "Experts on Every Task",
+			description: "Everyone who works on your systems is a certified, experienced consultant.",
 			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
 				</svg>
 			),
-			button_text: "HOW WE GROW YOUR BUSINESS",
 		},
 		{
-			title: "We Are Your Partners",
-			description: "We are here to build long-term business relations where we contribute to your growth and success.",
-			href: "/mountain-guide-services",
-			alt_text: "Learn about our Salesforce implementation successes",
+			title: "US-Based Team",
+			description: "Every consultant is in the United States. We do not outsource your work.",
 			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
 				</svg>
 			),
-			button_text: "IMPLEMENT SALESFORCE",
+		},
+		{
+			title: "Proven and Guaranteed",
+			description: record,
+			icon: (
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+				</svg>
+			),
 		},
 	];
 
@@ -476,8 +510,8 @@ function WhyWorkWithUs() {
 				<div className="flex-1 pattern-bg-dots"></div>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<SectionHeaderText
-						title1="WHY YOU WANT TO"
-						title2="WORK WITH US"
+						title1="WHAT SETS"
+						title2="US APART"
 						subtitle="We combine technical expertise with a collaborative approach to deliver solutions that enable operational excellence and sustainable success."
 						theme="dark"
 						horzAlign="left"
