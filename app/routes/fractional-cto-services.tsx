@@ -12,7 +12,7 @@ import SimpleTextSection from "~/components/SimpleTextSection";
 import SimpleHero from "~/components/SimpleHero";
 import Tag from "~/components/Tag";
 
-const TITLE = "Fractional CTO Services | We Summit Mountains";
+const TITLE = "Fractional CTO | We Summit Mountains";
 const DESCRIPTION =
 	"Long-term strategic technology partnership — we discover your technical constraints, plan for growth, execute, and report on success across your entire business.";
 
@@ -24,8 +24,8 @@ export default function FractionalCtoServices() {
 	return (
 		<>
 			<SimpleHero
-				title1="Fractional CTO"
-				title2="Services"
+				title1="Fractional"
+				title2="CTO"
 				subtitle="Long-term strategic technology partnership: We discover your opportunities for growth, plan the path forward, execute the plan, and report on results across your business."
 				tag="GROW"
 			/>
@@ -65,8 +65,8 @@ function PageHero() {
 							Service
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-							Fractional CTO{" "}
-							<span className="text-brand-sky">Services</span>
+							Fractional{" "}
+							<span className="text-brand-sky">CTO</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
 							A long-term strategic partnership — we discover your technical constraints, identify opportunities
@@ -88,8 +88,11 @@ function WhatWeDoSection() {
 					<div className="flex flex-col lg:flex-row gap-16 items-start">
 						<div className="lg:w-1/2">
 							<Tag theme="light" text="WE POINT THE WAY" />
-							<SectionHeaderText title1="TECHNOLOGY LEADERSHIP" title2="THAT MOVES" theme="light" vertAlign="top" horzAlign="left" noPad="true" titlemultiline="true" />
+							<SectionHeaderText title1="TECHNOLOGY LEADERSHIP" title2={"WITHOUT THE FULL\u2011TIME HIRE"} theme="light" vertAlign="top" horzAlign="left" noPad="true" titlemultiline="true" />
 							<div className="py-8">
+								<p className="text-gray-600 leading-relaxed mb-4">
+									You don't have to give up equity to gain access to experience and expertise. We'll work with your leadership team to design the technological roadmap for a system that will scale with your business.
+								</p>
 								<p className="text-gray-600 leading-relaxed mb-4">
 									You need someone who has been there, understands your business context, and can set a direction your team
 									can actually execute on.
@@ -98,16 +101,18 @@ function WhatWeDoSection() {
 									We become a long-term partner working alongside you to understand your goals and constraints, while our expertise, experience, and network provide the horsepower to meet those goals.
 								</p>
 								<p className="text-gray-600 leading-relaxed mb-8">
-									From technical audits, roadmap planning, cross-department automation, vendor
+									From technical audits, roadmap planning, cross-department automation, and vendor
 									management, we handle the strategy and execution of your technology.
 								</p>
-								<Link
-									to="/contact"
-									aria-label="Contact us about fractional CTO services"
+								<a
+									href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label="Schedule a call about fractional CTO"
 									className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 								>
 									LET US GUIDE THE PATH
-								</Link></div>
+								</a></div>
 						</div>
 						<div className="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6">
 							{[
