@@ -241,7 +241,11 @@ function OurTeamHero() {
 					<div className="wsm slide">
 						<div className="wsm_img">
 							<img src="/images/WSM_LOGO_V2_Norm_Wht.svg" className="" />
-							<h1 className="text-5xl font-bold text-white">OUR TEAM</h1>
+							{/* The logo is as wide as this title. The hidden words keep the title, and so the logo, at the size they had with "OUR TEAM". */}
+							<h1 className="text-5xl font-bold text-white relative">
+								<span className="invisible" aria-hidden="true">OUR TEAM</span>
+								<span className="absolute inset-0 flex justify-center whitespace-nowrap">WHO WE ARE</span>
+							</h1>
 						</div>
 					</div>
 				</div>
