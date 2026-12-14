@@ -1,5 +1,5 @@
 import type { Route } from "./+types/ai-consulting";
-import { Link, useLoaderData } from "react-router";
+import { useLoaderData } from "react-router";
 import FluidParticles from "~/components/FluidParticles";
 import { buildMeta } from "~/lib/seo";
 import SectionHeaderText from "~/components/SectionHeaderText";
@@ -7,7 +7,7 @@ import ArticleCardSection from "~/components/ArticleCardSection";
 import type { ArticleRef } from "~/lib/types";
 import { articleRefToCardData } from "~/lib/types";
 
-const TITLE = "AI Consulting & Implementation | We Summit Mountains";
+const TITLE = "AI Consulting | We Summit Mountains";
 const DESCRIPTION =
 	"On-premise and cloud-based AI implementation — agentic workflows, data analysis, chatbots with tools, document processing, and more.";
 
@@ -61,8 +61,8 @@ function PageHero() {
 							Service
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-							AI Consulting{" "}
-							<span className="text-brand-sky">&amp; Implementation</span>
+							AI{" "}
+							<span className="text-brand-sky">Consulting</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
 							On-premise and cloud-based AI that actually works for your business — agentic workflows,
@@ -86,17 +86,20 @@ function WhatWeDoSection({ articleRefs }: { articleRefs: ArticleRef[] }) {
 								We build AI solutions tailored to your data, your processes, and your goals — whether that
 								means running models on-premise, or deploying cloud-based agents that integrate
 								with your existing stack. We make AI work for you." theme="light" vertAlign="top" horzAlign="left" noPad="true" titlemultiline="true"/>
-							<Link
-								to="/contact"
+							<a
+								href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
+								target="_blank"
+								rel="noopener noreferrer"
 								aria-label="Contact us about AI consulting"
 								className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 							>
 								LET'S SUMMIT AI
-							</Link>
+							</a>
 						</div>
 						<div className="lg:w-1/2">
 							<ArticleCardSection
-								articles={articleRefs.map(articleRefToCardData)}
+								// The articles are not complete, so the cards show with no link (no_detail).
+								articles={articleRefs.map((ref) => ({ ...articleRefToCardData(ref), no_detail: 1 }))}
 								theme="light"
 								trail="ai-consulting"
 								cardType="compact"
@@ -116,18 +119,16 @@ function CapabilitiesSection({ articleRefs }: { articleRefs: ArticleRef[] }) {
 				<div className="">
 				<div className="border-y-solid border-y-1 border-[#ccc]">
 					<div className="border-x-solid border-x-1 border-[#ccc] max-w-7xl mx-auto text-center outline-1 outline-solid outline-[#ccc] outline-offset-30 relative">
-						<SectionHeaderText title1="AI CAPABILITIES" title2="THAT MATTER" subtitle="We work across the full AI stack from model selection to production deployment. Custom tailored to your needs.." theme="blue" vertAlign="top" horzAlign="center" noPad="false" titlemultiline="true"/>
+						<SectionHeaderText title1="AI CAPABILITIES" title2="THAT MATTER" subtitle="We work across the full AI stack from model selection to production deployment. Custom tailored to your needs." theme="blue" vertAlign="top" horzAlign="center" noPad="false" titlemultiline="true"/>
 						<div className="wsm-tag absolute top-4 -left-19 text-wsm-mountain px-3 py-1" style={{ fontFamily: "Gabato, sans-serif", fontWeight: 900, fontSize: "1rem", writingMode: "vertical-rl", transform: "rotate(180deg)", letterSpacing: "0.2em" }}>
 							AI TOOLS
 						</div>
 
 						<div className="flex flex-wrap justify-center">
 							{articleRefs.map((ref) => (
-								<Link
+								<div
 									key={ref.child_sf_id}
-									to={`/article/${ref.child_sf_id}`}
-									aria-label={`Read article: ${ref.child_name}`}
-									className="relative p-1 flex-1 min-w-[200px] min-h-[100px] items-center flex flex-col justify-center hover:bg-white/5 transition-colors"
+									className="relative p-1 flex-1 min-w-[200px] min-h-[100px] items-center flex flex-col justify-center"
 								>
 									{/* Top-left */}
 									<svg className="absolute top-0 -left-0.25 w-4 h-4" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -150,7 +151,7 @@ function CapabilitiesSection({ articleRefs }: { articleRefs: ArticleRef[] }) {
 											{ref.child_name}
 										</span>
 									</div>
-								</Link>
+								</div>
 							))}
 						</div>
 					</div>
