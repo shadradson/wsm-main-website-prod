@@ -134,6 +134,16 @@ interface SFArticle {
 	Parent_Article__c: string | null;
 	Vertical_Product__c: string | null;
 	Admin_Approval__c: boolean;
+	Title__c: string | null;
+	Service__c: string | null;
+	Industry__c: string | null;
+	Result_1_Value__c: string | null;
+	Result_1_Label__c: string | null;
+	Result_2_Value__c: string | null;
+	Result_2_Label__c: string | null;
+	Result_3_Value__c: string | null;
+	Result_3_Label__c: string | null;
+
 }
 
 const ARTICLE_SELECT = `
@@ -143,7 +153,10 @@ const ARTICLE_SELECT = `
 		Article_Image_Selector_formula__c, Splash_Image_Background__c,
 		Publish_Status__c, Order__c, Navigation_Type__c, NavJSON__c,
 		Rich_Text_or_HTML_body__c, Intended_Audiences__c,
-		Parent_Article__c, Vertical_Product__c, Admin_Approval__c
+		Parent_Article__c, Vertical_Product__c, Admin_Approval__c,
+		Title__c, Service__c, Industry__c,
+		Result_1_Value__c, Result_1_Label__c, Result_2_Value__c, Result_2_Label__c,
+		Result_3_Value__c, Result_3_Label__c
 	FROM Article__c
 `;
 
@@ -294,8 +307,11 @@ async function upsertArticle(env: SyncEnv, a: SFArticle): Promise<void> {
 			article_category, subcategory, author_id, author_first_name, author_last_name, author_title,
 			splash_image_url, splash_image_background, publish_status, article_order,
 			navigation_type, nav_json, body_type, intended_audiences, parent_article_id,
-			vertical_product, admin_approval, synced_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+			vertical_product, admin_approval, synced_at,
+			service, industry, result_1_value, result_1_label, result_2_value, result_2_label,
+			result_3_value, result_3_label)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'),
+			?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(sf_id) DO UPDATE SET
 			name = excluded.name,
 			subtitle = excluded.subtitle,
@@ -319,9 +335,17 @@ async function upsertArticle(env: SyncEnv, a: SFArticle): Promise<void> {
 			parent_article_id = excluded.parent_article_id,
 			vertical_product = excluded.vertical_product,
 			admin_approval = excluded.admin_approval,
+			service = excluded.service,
+			industry = excluded.industry,
+			result_1_value = excluded.result_1_value,
+			result_1_label = excluded.result_1_label,
+			result_2_value = excluded.result_2_value,
+			result_2_label = excluded.result_2_label,
+			result_3_value = excluded.result_3_value,
+			result_3_label = excluded.result_3_label,
 			synced_at = excluded.synced_at
 	`).bind(
-		a.Id, a.Name, a.Subtitle__c, a.Short_Description__c,
+		a.Id, a.Title__c || a.Name, a.Subtitle__c, a.Short_Description__c,
 		a.Article_Body__c, a.HTML_Body__c, a.Article_Category__c, a.Subcategory__c,
 		a.Author__c, a.Author_First_Name__c, a.Author_Last_Name__c, a.Author_Title__c,
 		a.Article_Image_Selector_formula__c, a.Splash_Image_Background__c, a.Publish_Status__c,
@@ -329,6 +353,9 @@ async function upsertArticle(env: SyncEnv, a: SFArticle): Promise<void> {
 		a.Rich_Text_or_HTML_body__c, a.Intended_Audiences__c,
 		a.Parent_Article__c, a.Vertical_Product__c,
 		a.Admin_Approval__c ? 1 : 0,
+		a.Service__c, a.Industry__c,
+		a.Result_1_Value__c, a.Result_1_Label__c, a.Result_2_Value__c, a.Result_2_Label__c,
+		a.Result_3_Value__c, a.Result_3_Label__c,
 	).run();
 }
 
@@ -391,6 +418,34 @@ async function upsertArticleReference(env: SyncEnv, r: SFArticleReference): Prom
 		r.Parent_Relationship_Type__c, r.Child_Relationship_Type__c,
 		r.Parent_Subcategory_Type__c, r.Child_Subcategory_Type__c,
 	).run();
+}
+
+// ── Site stats ──────────────────────────────────────────────────────
+
+// Counts customer Accounts and stores the number for the home page tile.
+// A failure here (for example no Account access for the integration user, or
+// the site_stats table not created yet) is logged and never fails the sync.
+async function syncCustomerCount(
+	env: SyncEnv,
+	token: Awaited<ReturnType<typeof getAccessToken>>,
+): Promise<void> {
+	try {
+		const rows = await soqlQuery<{ total: number }>(
+			token,
+			"SELECT COUNT(Id) total FROM Account WHERE Type = 'Customer'",
+		);
+		const total = rows[0]?.total;
+		if (typeof total !== "number") return;
+		await env.DB.prepare(`
+			INSERT INTO site_stats (key, value, synced_at)
+			VALUES ('customer_count', ?, datetime('now'))
+			ON CONFLICT(key) DO UPDATE SET
+				value = excluded.value,
+				synced_at = excluded.synced_at
+		`).bind(total).run();
+	} catch (error) {
+		console.error("Customer count sync failed:", error);
+	}
 }
 
 // ── Main sync function ──────────────────────────────────────────────
@@ -530,6 +585,8 @@ export async function runSync(
 			const refDeletedIds = await getDeletedIds(token, "Article_Reference__c", start, deltaEnd);
 			articleRefsDeleted = await deleteByIds(env.DB, "article_references", refDeletedIds);
 		}
+
+		await syncCustomerCount(env, token);
 
 		// Update sync log
 		if (logId) {
