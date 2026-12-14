@@ -1,5 +1,4 @@
 import type { Route } from "./+types/mountain-rescue";
-import { Link } from "react-router";
 import { buildMeta, SITE_URL } from "~/lib/seo";
 
 const TITLE = "Mountain Rescue | Failed Salesforce Recovery Program | We Summit Mountains";
@@ -288,13 +287,15 @@ function CommonScenarios() {
 									The longer a broken system stays broken, the more it
 									costs. Let's start the recovery conversation today.
 								</p>
-								<Link
-									to="/contact"
+								<a
+									href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
+									target="_blank"
+									rel="noopener noreferrer"
 									aria-label="Contact us to request mountain rescue services"
 									className="inline-flex items-center justify-center px-8 py-4 bg-brand-coral text-white font-semibold hover:bg-brand-coral/90 transition-all hover:shadow-lg"
 								>
 									Request Mountain Rescue
-								</Link>
+								</a>
 							</div>
 						</div>
 					</div>
