@@ -39,16 +39,21 @@ function Header() {
 	const navLinks = [
 		/*{ to: "/", label: "Home" },*/
 		{
-			to: "/expertise", label: "What We Do", children: [
+			to: "/expertise", label: "What We Do", overview: "All Services", children: [
+				{ to: "/mountain-guide-services", label: "Salesforce Consulting" },
 				{ to: "/ai-consulting", label: "AI Consulting" },
-				{ to: "/mountain-guide-services", label: "Salesforce Implementation" },
 				{ to: "/system-integration-services", label: "System Integration" },
 				{ to: "/fractional-cto-services", label: "Fractional CTO" },
 			],
 		},
 		{ to: "/about-us", label: "Who We Are" },
-		{ to: "/case-studies", label: "What We Have Learned" },
-		{ to: "/success-stories", label: "Success Stories" },
+		{
+			to: "/our-clients", label: "Our Clients", children: [
+				{ to: "/our-clients", label: "Client Reviews" },
+				{ to: "/case-studies", label: "Case Studies" },
+			],
+		},
+		{ to: "/resources", label: "Resources" },
 	];
 
 	function handleGetClimbing() {
@@ -118,6 +123,21 @@ function Header() {
 								</div>
 								{link.children && openDropdown === link.to && (
 									<div className="ml-4 border-l border-white/10 pl-2 space-y-1">
+										{link.overview && (
+											<NavLink
+												to={link.to}
+												end
+												onClick={() => { setMobileOpen(false); setOpenDropdown(null); }}
+												className={({ isActive }) =>
+													`block px-4 py-2 text-sm font-bold transition-colors ${isActive
+														? "text-brand-sky bg-white/10"
+														: "text-white hover:text-brand-sky hover:bg-white/5"
+													}`
+												}
+											>
+												{link.overview} &rarr;
+											</NavLink>
+										)}
 										{link.children.map((child) => (
 											<NavLink
 												key={child.to}
@@ -191,6 +211,20 @@ function Header() {
 									{link.children && (
 										<div className="absolute top-full left-0 hidden group-hover:block pt-1 min-w-[200px]">
 											<div className="bg-black border border-white/10 py-2">
+												{link.overview && (
+													<NavLink
+														to={link.to}
+														end
+														className={({ isActive }) =>
+															`block px-4 py-2 mb-2 border-b border-white/15 text-sm font-bold transition-colors ${isActive
+																? "text-brand-sky bg-white/10"
+																: "text-white hover:text-brand-sky hover:bg-white/5"
+															}`
+														}
+													>
+														{link.overview} &rarr;
+													</NavLink>
+												)}
 												{link.children.map((child) => (
 													<NavLink
 														key={child.to}
