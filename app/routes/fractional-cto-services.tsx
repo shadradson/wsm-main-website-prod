@@ -29,6 +29,7 @@ export default function FractionalCtoServices() {
 				title2="CTO"
 				subtitle="Long-term strategic technology partnership: We discover your opportunities for growth, plan the path forward, execute the plan, and report on results across your business."
 				tag="GROW"
+				label="Service"
 				compact
 			/>
 			<WhatWeDoSection />
@@ -85,7 +86,6 @@ function WhatWeDoSection() {
 	return (
 		<section id="fcto-what-we-do" className="bg-white">
 			<div className="py-20 lg:py-28 pattern-bg-dots-light">
-				<Tag theme="light" text="TECH EXPERTS" />
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="flex flex-col lg:flex-row gap-16 items-start">
 						<div className="lg:w-1/2">

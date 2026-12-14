@@ -12,11 +12,13 @@ interface SimpleHeroSectionProps {
     tag?: string;
     theme?: "light" | "dark" | "blue";
     decoration?: string;
-    // Shorter hero: no minimum height and less space below the text. Default is the full height.
+    // Shorter hero: a lower minimum height and less space below the text. Default is the full height.
     compact?: boolean;
+    // Small label above the title, as on the other service pages ("Service").
+    label?: string;
 }
 
-export default function SimpleHeroSection({  title1, title2, tag, subtitle, theme = "dark", decoration = "none", compact = false }: SimpleHeroSectionProps) {
+export default function SimpleHeroSection({  title1, title2, tag, subtitle, theme = "dark", decoration = "none", compact = false, label }: SimpleHeroSectionProps) {
     const sectionRef = useRef<HTMLElement>(null);
 
     const TagText = tag ? <Tag text={tag} theme={theme} /> : null;
@@ -37,7 +39,7 @@ export default function SimpleHeroSection({  title1, title2, tag, subtitle, them
 
 
    return (
-        <section id="expertise-hero" className={`bg-gradient-to-br from-[#000] to-wsm-cliff ${compact ? "" : "min-h-[55vh]"} relative overflow-hidden`}>
+        <section id="expertise-hero" className={`bg-gradient-to-br from-[#000] to-wsm-cliff ${compact ? "lg:min-h-[24rem]" : "min-h-[55vh]"} relative overflow-hidden`}>
             <div className="hidden md:block">
                 <Hexagons
                     len={40}
@@ -64,10 +66,15 @@ export default function SimpleHeroSection({  title1, title2, tag, subtitle, them
                 />
    
             </div>
-            <div className={`${compact ? "pt-28 pb-12 lg:pt-36 lg:pb-16" : "py-20 lg:py-28"} relative z-10 pointer-events-none`}>
+            <div className={`${compact ? "pt-20 pb-12 lg:pt-28 lg:pb-16" : "py-20 lg:py-28"} relative z-10 pointer-events-none`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                     {TagText}
                     <div className="max-w-3xl">
+                        {label && (
+                            <p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">
+                                {label}
+                            </p>
+                        )}
                         <h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
                             <span className="text-gray-100">{title1}</span>{" "}<span className="text-brand-sky">{title2}</span>
                         </h1>
