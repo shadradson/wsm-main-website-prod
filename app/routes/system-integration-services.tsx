@@ -1,10 +1,9 @@
 import type { Route } from "./+types/system-integration-services";
-import { Link } from "react-router";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
 
-const TITLE = "System Integration Services | We Summit Mountains";
+const TITLE = "System Integration | We Summit Mountains";
 const DESCRIPTION =
 	"Planning, implementing, and executing integrated solutions — connect your systems, eliminate data silos, and automate workflows across your tech stack.";
 
@@ -51,8 +50,8 @@ function PageHero() {
 							Service
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-							System Integration{" "}
-							<span className="text-brand-sky">Services</span>
+							System{" "}
+							<span className="text-brand-sky">Integration</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
 							Planning, implementing, and executing integrated solutions — so your tools talk to each other
@@ -86,13 +85,15 @@ function WhatWeDoSection() {
 								From initial architecture planning through live deployment and monitoring, we own the full
 								integration lifecycle.
 							</p>
-							<Link
-								to="/contact"
-								aria-label="Contact us about system integration services"
+							<a
+								href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Contact us about system integration"
 								className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 							>
 								OVERCOME INTEGRATIONS
-							</Link>
+							</a>
 						</div>
 						<div className="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6">
 							{[
@@ -135,19 +136,39 @@ function WhatWeDoSection() {
 }
 
 function CapabilitiesSection() {
-	const capabilities = [
-		"REST APIs",
-		"MuleSoft",
-		"n8n",
-		"Salesforce Integration",
-		"ERP Connectors",
-		"Middleware / iPaaS",
-		"Webhooks & Events",
-		"GraphQL",
-		"Data Pipelines",
-		"Zapier / Make",
-		"Legacy System Bridges",
-		"Integration Monitoring",
+	const capabilityGroups: { label: string; items: string[] }[] = [
+		{
+			label: "Integration Platforms & Methods",
+			items: ["MuleSoft", "Workato", "n8n", "Zapier", "Make.com", "REST APIs", "SOAP APIs", "GraphQL", "Webhooks & Events", "Middleware / iPaaS", "ERP Connectors", "Data Pipelines", "Legacy System Bridges", "Integration Monitoring"],
+		},
+		{
+			label: "Salesforce Platform",
+			items: ["Agentforce", "Data Cloud", "Experience Cloud", "Marketing Cloud", "Account Engagement (Pardot)", "Salesforce CPQ", "Field Service", "Einstein Activity Capture", "OmniStudio", "Salesforce Scheduler", "Financial Services Cloud", "Sales Engagement", "Prompt Builder"],
+		},
+		{
+			label: "Accounting & Payments",
+			items: ["QuickBooks", "Sage Intacct", "Stripe", "Plaid", "ACHWorks", "PEX", "Givebutter", "BambooHR", "AgencyBloc"],
+		},
+		{
+			label: "Documents & E-Signature",
+			items: ["DocuSign", "Adobe Acrobat Sign", "Conga", "SharePoint", "Dropbox"],
+		},
+		{
+			label: "Phone, Messaging & Meetings",
+			items: ["RingCentral", "Dialpad", "8x8", "Lightspeed Voice", "Twilio", "Slack", "Microsoft Teams", "Zoom", "Microsoft 365 / Outlook", "Calendly", "Fathom", "SlickText", "Plaud", "Fyxer"],
+		},
+		{
+			label: "Marketing & Lead Sources",
+			items: ["Google Ads", "Facebook", "HubSpot", "GoHighLevel", "Apollo", "SmartAsset", "LeadJig", "WordPress", "Wix", "Jotform"],
+		},
+		{
+			label: "Data, Cloud & AI",
+			items: ["Snowflake", "Microsoft Azure", "Microsoft Graph", "AWS", "MySQL", "Jira", "OpenAI", "Claude", "Google Gemini", "OpenRouter", "Microsoft Copilot Studio", "Google Workspace", "Modal"],
+		},
+		{
+			label: "Industry & Operations Systems",
+			items: ["RouteOne", "Dealertrack", "MicroBilt", "CLEAR", "Truepic", "QuikTrak", "Heron Data", "Lendflow", "EZLynx", "QQ Catalyst", "Zywave", "Businessolver", "Redtail", "Advent APX", "Zoho", "ActionStep", "Symplast", "Geopointe", "UPS", "FedEx", "MetalTrax", "CMS NPI Registry", "TaskRay"],
+		},
 	];
 
 	return (
@@ -158,14 +179,21 @@ function CapabilitiesSection() {
 					<p className="text-lg text-gray-600 max-w-2xl mx-auto mb-12">
 						We work with the tools you already have — and the ones you want to add.
 					</p>
-					<div className="flex flex-wrap justify-center gap-4">
-						{capabilities.map((cap) => (
-							<span
-								key={cap}
-								className="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm"
-							>
-								{cap}
-							</span>
+					<div className="flex flex-col gap-10">
+						{capabilityGroups.map((group) => (
+							<div key={group.label}>
+								<h3 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-4">{group.label}</h3>
+								<div className="flex flex-wrap justify-center gap-4">
+									{group.items.map((cap) => (
+										<span
+											key={cap}
+											className="px-5 py-2.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm"
+										>
+											{cap}
+										</span>
+									))}
+								</div>
+							</div>
 						))}
 					</div>
 				</div>
