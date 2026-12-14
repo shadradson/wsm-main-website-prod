@@ -162,8 +162,23 @@ export default function Home() {
 				type="text"
 				text="CLIMBING"
 				textpos="top"
-				textcolor="#101622"
+				textcolor="#111"
 				bgbottom="#fff"
+			/>
+
+			<StatsSection
+				tag="START"
+				theme="dark2"
+				dots="true"
+				singleRow
+				stats={[
+					{ value: "2023", label: "Founded" },
+					{ value: "100%", label: "US Based" },
+					{ value: "500+", label: "Solutions Delivered" },
+					...(customerCount ? [{ value: customerCount, label: "Customers" }] : []),
+					...(csatScore ? [{ value: csatScore, label: "CSAT Score" }] : []),
+					{ value: "30+", label: "Certifications" },
+				]}
 			/>
 
 			<CsatCardSection
@@ -175,8 +190,10 @@ export default function Home() {
 				dots={true}
 				multiLineTitles={false}
 				theme="dark"
+				// The background What We Do had in this position: starts at the stats color, ends at the blue KEEP starts with.
+				wrapperClass="bg-gradient-to-b from-[#111] to-wsm-cliff"
+				headerAlign="left"
 			/>
-			<ServicesOverview />
 			
 
 			<Transition
@@ -194,6 +211,7 @@ export default function Home() {
 				textcolor="black"
 				bgtop="#BEE2EE"
 			/>
+			<ServicesOverview />
 			<WhyWorkWithUs csatScore={csatScore} customerCount={customerCount} />
 			{/*<SplashSection
 				title="WHY YOU SHOULD CHOOSE US"
@@ -246,20 +264,6 @@ export default function Home() {
 					trail="home"
 				/>
 			)*/}
-
-			<StatsSection
-				theme="dark2"
-				dots="true"
-				singleRow
-				stats={[
-					{ value: "2023", label: "Founded" },
-					{ value: "100%", label: "US Based" },
-					{ value: "500+", label: "Solutions Delivered" },
-					...(customerCount ? [{ value: customerCount, label: "Customers" }] : []),
-					...(csatScore ? [{ value: csatScore, label: "CSAT Score" }] : []),
-					{ value: "30+", label: "Certifications" },
-				]}
-			/>
 
 		</>
 	);
@@ -411,10 +415,10 @@ function ServicesOverview() {
 		},
 	];
 
-	// The section starts at the dark blue of the reviews section above (it was #111, the color of the stats section that used to be above), so the two join with no line.
+	// This section and What Sets Us Apart below share one fade from black to wsm-dark (the fade Why You Want To Work With Us had). #080b11 is the halfway color.
 	return (
-		<section id="home-services" className="bg-gradient-to-b from-wsm-dark to-wsm-cliff">
-			<div className="py-20 lg:py-28 flex flex-row">
+		<section id="home-services" className="bg-gradient-to-b from-black to-[#080b11]">
+			<div className="pt-20 pb-8 lg:pt-28 lg:pb-10 flex flex-row">
 				<div className="flex-1 pattern-bg-dots"></div>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<SectionHeaderText
@@ -454,7 +458,7 @@ function ServicesOverview() {
 					</div>
 
 					<div className="text-center mt-12">
-						<SimpleButton link="/expertise" aria_label="Explore Our Services" button_text="EXPLORE OUR SERVICES" />
+						<SimpleButton link="/expertise" aria_label="Explore Our Services" button_text="EXPLORE OUR SERVICES" theme="blue" />
 					</div>
 				</div>
 				<div className="flex-1 pattern-bg-dots"></div>
@@ -514,8 +518,8 @@ function WhyWorkWithUs({ csatScore, customerCount }: { csatScore: string | null;
 	];
 
 	return (
-		<section id="home-services" className="bg-gradient-to-b from-black to-wsm-dark">
-			<div className="py-20 lg:py-28 flex flex-row">
+		<section id="home-services" className="bg-gradient-to-b from-[#080b11] to-wsm-dark">
+			<div className="pt-8 pb-20 lg:pt-10 lg:pb-28 flex flex-row">
 				<div className="flex-1 pattern-bg-dots"></div>
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<SectionHeaderText
@@ -531,7 +535,7 @@ function WhyWorkWithUs({ csatScore, customerCount }: { csatScore: string | null;
 							<div
 								key={reason.title}
 								aria-label={`Learn about ${reason.title}`}
-								className="w-full min-w-[200px] flex-1 sm:w-[calc(50%-0.625rem)] md:w-[calc(50%-1.25rem)] rounded-xl lg:w-[calc(25%-1.875rem)] flex flex-col justify-between group p-2 md:p-4 border-4 border-white/10 hover:border-brand-sky/30 hover:shadow-xl hover:shadow-brand-sky/5 transition-all overflow-hidden"
+								className="w-full min-w-[200px] flex-1 sm:w-[calc(50%-0.625rem)] md:w-[calc(50%-1.25rem)] rounded-xl lg:w-[calc(25%-1.875rem)] flex flex-col justify-start group p-2 md:p-4 border-4 border-white/10 hover:border-brand-sky/30 hover:shadow-xl hover:shadow-brand-sky/5 transition-all overflow-hidden"
 							>
 								{/*<div className="w-14 h-14 bg-brand-blue/10 text-brand-blue flex items-center justify-center mb-5 group-hover:bg-brand-blue group-hover:text-white transition-colors">
 									{reason.icon}

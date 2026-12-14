@@ -18,6 +18,10 @@ interface CsatCardSectionProps {
 	dots?: boolean; // Adds a dotted pattern to the left/right flex spacers
 	id?: string;
 	tag?: string;
+	// Optional background classes for this one use, in place of the theme background.
+	wrapperClass?: string;
+	// "left" puts the header in the content column, left aligned, with the dots beside it (as in the home What We Do section). Default "center" is the header above the columns.
+	headerAlign?: "center" | "left";
 	showTestimonialLinks?: boolean;
 }
 
@@ -91,6 +95,8 @@ export default function CsatCardSection({
 	dots = false,
 	id,
 	tag,
+	wrapperClass,
+	headerAlign = "center",
 }: CsatCardSectionProps) {
 	const s = themeStyles[theme];
 	// The light theme uses a different dot pattern so the dots remain visible
@@ -101,10 +107,10 @@ export default function CsatCardSection({
 
 	return (
 		<section id={id}>
-			<div className={`py-10 lg:py-18 ${s.wrapper} relative`}>
+			<div className={`py-10 lg:py-18 ${wrapperClass ?? s.wrapper} relative`}>
 				{/* Optional header (title / subtitle) */}
 				<div className="">
-					{(title1 || title2 || subtitle) && (
+					{headerAlign === "center" && (title1 || title2 || subtitle) && (
 						<SectionHeaderText title1={title1} title2={title2} subtitle={subtitle} theme={theme} vertAlign="center" horzAlign="center" noPad="false" compact="true" />
 					)}
 				</div>
@@ -117,6 +123,11 @@ export default function CsatCardSection({
 
 					{/* Center content column (capped width) */}
 					<div className="max-w-7xl">
+						{headerAlign === "left" && (title1 || title2 || subtitle) && (
+							<div className="px-2">
+								<SectionHeaderText title1={title1} title2={title2} subtitle={subtitle} theme={theme} horzAlign="left" />
+							</div>
+						)}
 						<div className="relative">
 							<Tag text={tag} theme={theme} />
 							<div className="p-4 bg-fixed">
