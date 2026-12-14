@@ -1,7 +1,8 @@
 import type { Route } from "./+types/api.og";
-import satori from "satori";
+import satori, { init as initSatori } from "satori/standalone";
 import { Resvg, initWasm } from "@resvg/resvg-wasm";
 import resvgWasm from "../../node_modules/@resvg/resvg-wasm/index_bg.wasm";
+import yogaWasm from "../../node_modules/satori/yoga.wasm";
 
 // ── Module-level cache (survives across requests in a warm Worker instance) ──
 let wasmReady: Promise<void> | null = null;
@@ -12,15 +13,18 @@ async function ensureInit() {
 	if (!wasmReady) {
 		wasmReady = Promise.all([
 			initWasm(resvgWasm),
+			// A Worker cannot compile wasm from bytes at run time, so satori gets the
+			// precompiled yoga module. satori reads woff, not woff2.
+			initSatori(yogaWasm),
 			fetch(
-				"https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.1.1/files/montserrat-latin-700-normal.woff2"
+				"https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.1.1/files/montserrat-latin-700-normal.woff"
 			)
 				.then((r) => r.arrayBuffer())
 				.then((ab) => {
 					fontBold = ab;
 				}),
 			fetch(
-				"https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.1.1/files/montserrat-latin-400-normal.woff2"
+				"https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.1.1/files/montserrat-latin-400-normal.woff"
 			)
 				.then((r) => r.arrayBuffer())
 				.then((ab) => {
