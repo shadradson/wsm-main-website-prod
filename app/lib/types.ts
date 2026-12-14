@@ -30,9 +30,12 @@ export interface ArticleCardData {
 	subcategory?: string | null;
 	vertical_product?: string | null;
 	splash_image_url?: string | null;
+	splash_image_background?: string | null;
 	author_first_name?: string | null;
 	author_last_name?: string | null;
 	author_title?: string | null;
+	/** 1 when the article page holds only the client confidentiality notice, so cards do not link to it */
+	no_detail?: number | null;
 }
 
 /** Article reference from parent→child join (used in ai-consulting, etc.) */
@@ -65,7 +68,9 @@ export interface CsatSurvey {
 export const PAGE_CRUMBS: Record<string, { label: string; path: string }> = {
 	"home": { label: "Home", path: "/" },
 	"case-studies": { label: "Case Studies", path: "/case-studies" },
-	"success-stories": { label: "Success Stories", path: "/success-stories" },
+	"our-clients": { label: "Our Clients", path: "/our-clients" },
+	// Old trail key, kept so links made before the rename still build a breadcrumb.
+	"success-stories": { label: "Our Clients", path: "/our-clients" },
 	"ai-consulting": { label: "AI Consulting", path: "/ai-consulting" },
 	"expertise": { label: "Expertise", path: "/expertise" },
 	"our-team": { label: "Our Team", path: "/our-team" },

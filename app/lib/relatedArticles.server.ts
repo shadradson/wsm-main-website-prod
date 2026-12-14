@@ -2,6 +2,10 @@
  * Fetches and groups related articles for a given article.
  */
 
+import { PUBLISHED, LINKED_ARTICLE } from "~/lib/linkedArticles";
+
+// A related card shows only for an article that has a page, so no card leads to a 404.
+
 export interface RelatedArticle {
 	sf_id: string;
 	name: string;
@@ -418,6 +422,7 @@ export async function getRelatedArticles(
 	const { results } = await db.prepare(
 		`SELECT a.sf_id, a.name, a.subtitle, a.short_description,
 			a.subcategory, a.vertical_product, a.splash_image_url, a.article_category,
+			(COALESCE(a.html_body, '') || COALESCE(a.article_body, '')) LIKE '%do not publish information about the specifics%' AS no_detail,
 			ar.relationship_type, ar.parent_relationship_type, ar.child_relationship_type,
 			ar.parent_subcategory_type, ar.child_subcategory_type,
 			'children' AS direction
@@ -425,16 +430,19 @@ export async function getRelatedArticles(
 		JOIN articles a ON a.sf_id = ar.child_article_id
 		WHERE ar.parent_or_primary_id = ?
 			AND a.admin_approval = 1 AND a.publish_status = 'Published'
+			AND a.sf_id IN (SELECT sf_id FROM articles WHERE ${PUBLISHED} AND ${LINKED_ARTICLE})
 		UNION
 		SELECT a.sf_id, a.name, a.subtitle, a.short_description,
 			a.subcategory, a.vertical_product, a.splash_image_url, a.article_category,
+			(COALESCE(a.html_body, '') || COALESCE(a.article_body, '')) LIKE '%do not publish information about the specifics%' AS no_detail,
 			ar.relationship_type, ar.parent_relationship_type, ar.child_relationship_type,
 			ar.parent_subcategory_type, ar.child_subcategory_type,
 			'parents' AS direction
 		FROM article_references ar
 		JOIN articles a ON a.sf_id = ar.parent_or_primary_id
 		WHERE ar.child_article_id = ?
-			AND a.admin_approval = 1 AND a.publish_status = 'Published'`
+			AND a.admin_approval = 1 AND a.publish_status = 'Published'
+			AND a.sf_id IN (SELECT sf_id FROM articles WHERE ${PUBLISHED} AND ${LINKED_ARTICLE})`
 	).bind(articleId, articleId).all<RelatedArticle>();
 
 	const groupMap = new Map<string, { subtitle: string; articles: RelatedArticle[] }>();

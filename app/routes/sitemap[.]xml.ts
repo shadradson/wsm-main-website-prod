@@ -1,4 +1,5 @@
 import type { Route } from "./+types/sitemap[.]xml";
+import { PUBLISHED, LINKED_ARTICLE } from "~/lib/linkedArticles";
 
 const SITE_URL = "https://www.wesummitmountains.com";
 
@@ -10,18 +11,21 @@ const staticPages = [
 	{ path: "/mountain-guide-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/system-integration-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/fractional-cto-services", priority: "0.8", changefreq: "monthly" },
+	{ path: "/our-clients", priority: "0.8", changefreq: "weekly" },
 	{ path: "/case-studies", priority: "0.8", changefreq: "weekly" },
-	{ path: "/success-stories", priority: "0.8", changefreq: "weekly" },
+	{ path: "/resources", priority: "0.7", changefreq: "weekly" },
 	{ path: "/contact", priority: "0.7", changefreq: "monthly" },
+	{ path: "/privacy", priority: "0.3", changefreq: "yearly" },
 ];
 
 export async function loader({ context }: Route.LoaderArgs) {
 	const db = context.cloudflare.env.DB;
 	const today = new Date().toISOString().split("T")[0];
 
-	// Fetch all published articles for dynamic URLs
+	// Fetch the published articles the site links to
 	const { results: articles } = await db.prepare(
-		`SELECT sf_id, synced_at FROM articles WHERE admin_approval = 1 AND publish_status = 'Published'`
+		`SELECT sf_id, synced_at FROM articles
+		WHERE ${PUBLISHED} AND ${LINKED_ARTICLE}`
 	).all<{ sf_id: string; synced_at: string }>();
 
 	let xml = `<?xml version="1.0" encoding="UTF-8"?>
