@@ -1,6 +1,7 @@
 import type { Route } from "./+types/our-team";
 import { Link, useLoaderData } from "react-router";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import { PUBLISHED, LINKED_ARTICLE, HIDDEN_ARTICLE } from "~/lib/linkedArticles";
 import Transition from "~/components/Transition";
 import SimpleTextSection from "~/components/SimpleTextSection";
 import SectionHeaderText from "~/components/SectionHeaderText";
@@ -26,7 +27,7 @@ interface TeamMember {
 
 const TITLE = "About Us | We Summit Mountains | Dallas Salesforce & AI Consultants";
 const DESCRIPTION =
-	"Meet the We Summit Mountains team — certified Salesforce professionals with 14+ years of combined experience. A Dallas-based consulting firm specializing in Salesforce, AI, and custom software.";
+	"Meet the We Summit Mountains team — certified Salesforce professionals with 25+ years of combined experience. A Dallas-based consulting firm specializing in Salesforce, AI, and custom software.";
 
 const aboutPageSchema = {
 	"@context": "https://schema.org",
@@ -55,7 +56,12 @@ export async function loader({ context }: Route.LoaderArgs) {
 		"SELECT sf_id, first_name, last_name, title, certifications, about_us_sort_order, trailblazer_url, linkedin_url, date_started_in_industry, time_in_industry, date_started_at_wsm, years_at_wsm, photo_r2_key, bio_article_id FROM contacts WHERE contact_status = 'WSM - Actively Employed' ORDER BY about_us_sort_order ASC",
 	).all<TeamMember>();
 
-	const team = results ?? [];
+	// A team card links to its bio only when that article has a page on the site.
+	const { results: pages } = await db.prepare(
+		`SELECT sf_id FROM articles WHERE ${PUBLISHED} AND (${LINKED_ARTICLE} OR ${HIDDEN_ARTICLE})`
+	).all<{ sf_id: string }>();
+	const withPage = new Set(pages.map((page) => page.sf_id));
+	const team = (results ?? []).map((member) => ({ ...member, bio_article_id: member.bio_article_id && withPage.has(member.bio_article_id) ? member.bio_article_id : null }));
 	const totalYearsExperience = team.reduce((sum, m) => sum + (m.time_in_industry ?? 0), 0).toFixed(2);
 
 	return { team, totalYearsExperience };
@@ -117,16 +123,22 @@ export default function OurTeam() {
 			/>
 			<SimplePillSection
 				pills={[
-					{ "buttontext": "Salesforce Certified Administrator" },
-					{ "buttontext": "Salesforce Sales Cloud Consultant" },
-					{ "buttontext": "Salesforce Platform Developer I" },
-					{ "buttontext": "Salesforce Service Cloud Consultant" },
-					{ "buttontext": "Salesforce Digital Experience Consultant" },
-					{ "buttontext": "Salesforce Platform App Builder" },
-					{ "buttontext": "Salesforce Data Architect" },
-					{ "buttontext": "Salesforce Sharing and Visbility Designer" },
-					{ "buttontext": "Salesforce CPQ Certified Administrator" },
-					{ "buttontext": "Salesforce Business Analyst" },
+					{ "buttontext": "Salesforce Certified Platform Administrator" },
+					{ "buttontext": "Salesforce Certified Platform Administrator II" },
+					{ "buttontext": "Salesforce Certified Platform App Builder" },
+					{ "buttontext": "Salesforce Certified Platform Developer" },
+					{ "buttontext": "Salesforce Certified Platform Foundations" },
+					{ "buttontext": "Salesforce Certified Application Architect" },
+					{ "buttontext": "Salesforce Certified Platform Data Architect" },
+					{ "buttontext": "Salesforce Certified Platform Sharing and Visibility Architect" },
+					{ "buttontext": "Salesforce Certified Agentforce Specialist" },
+					{ "buttontext": "Salesforce Certified Agentforce Sales Consultant" },
+					{ "buttontext": "Salesforce Certified Agentforce Service Consultant" },
+					{ "buttontext": "Salesforce Certified Experience Cloud Consultant" },
+					{ "buttontext": "Salesforce Certified CPQ Administrator" },
+					{ "buttontext": "Salesforce Certified Business Analyst" },
+					{ "buttontext": "Claude Certified Developer: Foundations" },
+					{ "buttontext": "Claude Certified Architect: Foundations" },
 				]}
 				title1="CERTIFIED"
 				title2="PROFESSIONALS"
@@ -159,7 +171,7 @@ export default function OurTeam() {
 				title1="THE WSM"
 				title2="MISSION"
 				tag="TRUE NORTH"
-				subtitle="is to give people the foundations to grow themselves and their companies by improving communication interpersonally, interdepartmentally, and with software. We will learn to cultivate the best in ourselves, and in each other as we stride toward the top of each mountain. Our knowledge is shared so that we can all grow greater than any one of us."
+				subtitle="is to unlock the growth potential of the people and businesses we work with. We do this by growing the technical expertise, industry knowledge, and professional excellence of our team members in order to provide customers with real business value through the completion of software projects that make their business better."
 				imageUrl="/images/MountainCompass.svg"
 			/>
 			<Transition
@@ -177,22 +189,22 @@ export default function OurTeam() {
 				subtitle="These principles guide everything we do and every solution we build."
 				cards={[
 					{
-						title1: "We Climb Together",
-						tag: "TEAMWORK",
-						subtitle:
-							"Climbing is difficult, but we're not doing it alone! We all help each other when we can. This allows us to do much more as a group, and the effects are exponential.",
-					},
-					{
 						title1: "We Climb to Grow",
 						tag: "IMPROVEMENT",
 						subtitle:
-							"We work to to grow ourselves and the others around us. Growth is painful, but the reward is great. There is nothing as fulfilling as breaking through the walls that hold you back to accomplish what the previous version of yourself did not think was possible.",
+							"There is no final destination. Growth is the Goal. Behind mountains are more mountains.",
 					},
 					{
 						title1: "We Keep Climbing",
 						tag: "TENACITY",
 						subtitle:
-							"We are not here to do the bare minimum. We are not here to take the easy path. We are here to take the right path to the top of every mountain we face together. Let's go.",
+							"We know this is an infinite game where the only way we lose is if we quit.",
+					},
+					{
+						title1: "We All Climb Together",
+						tag: "TEAMWORK",
+						subtitle:
+							"We are a team all moving towards the same goal. We all do our best to carry our own weight and to support each other.",
 					},
 				]}
 			/>
@@ -354,16 +366,6 @@ function TeamGrid() {
 																	className="text-center sm:text-left text-gray-200 text-sm leading-relaxed flex-grow p-2"
 																	dangerouslySetInnerHTML={{ __html: member.certifications }}
 																/>
-															)}
-															{/* Career stats */}
-															{(member.years_at_wsm != null || member.time_in_industry != null) && (
-																<div className="text-center flex gap-2 flex-wrap width-[100%] justify-center sm:justify-start">
-																	{member.years_at_wsm != null && (
-																		<span className="text-xs font-bold text-[#111513] bg-[#EDC098] px-2 py-1">
-																			{Math.round(member.years_at_wsm)} YR{Math.round(member.years_at_wsm) !== 1 ? "S" : ""} AT WSM
-																		</span>
-																	)}
-																</div>
 															)}
 														</div>
 													</div>
