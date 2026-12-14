@@ -1,6 +1,7 @@
 import type { Route } from "./+types/ai-consulting";
 import { useLoaderData } from "react-router";
-import FluidParticles from "~/components/FluidParticles";
+import ParticleDots from "~/components/ParticleDots";
+import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta } from "~/lib/seo";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import ArticleCardSection from "~/components/ArticleCardSection";
@@ -50,10 +51,26 @@ export default function AiConsulting() {
 function PageHero() {
 	return (
 		<section id="ai-hero" className="bg-gradient-to-tl from-summit-dark to-wsm-cliff lg:min-h-[24rem] relative overflow-hidden">
+			{/* The same dot mountain as the Salesforce Consulting and System Integration heroes. */}
 			<div className="hidden md:block">
-				
+				<ParticleDots
+					particleCount={380}
+					color="#ffffff33"
+					lineColor="#ffffff44"
+					repelRadius={180}
+					repelStrength={0.1}
+					linkDistance={100}
+					svgLinkDistance={100}
+					svgPath={MOUNTAIN_POINTS_PATH}
+					svgScale={1}
+					svgOffsetX={300}
+					svgOffsetY={30}
+					svgPoints={500}
+					attractStrength={0.015}
+					svgFit="height"
+					svgAlign="right"
+				/>
 			</div>
-			< FluidParticles />
 			<div className="pt-20 pb-12 lg:pt-28 lg:pb-16 relative z-10">
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="max-w-3xl">
