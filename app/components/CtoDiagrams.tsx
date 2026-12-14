@@ -1,5 +1,5 @@
 /**
- * The two diagrams on the Fractional CTO page, drawn as SVG in the site colors
+ * The two diagrams on the Fractional CTO Services page, drawn as SVG in the site colors
  * (the client side is the warm peach, We Summit Mountains is the brand blue).
  * They replace the two exported diagram SVGs that were inline in the page.
  */

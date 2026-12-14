@@ -43,7 +43,7 @@ function Header() {
 				{ to: "/mountain-guide-services", label: "Salesforce Consulting" },
 				{ to: "/ai-consulting", label: "AI Consulting" },
 				{ to: "/system-integration-services", label: "System Integration" },
-				{ to: "/fractional-cto-services", label: "Fractional CTO" },
+				{ to: "/fractional-cto-services", label: "Fractional CTO Services" },
 			],
 		},
 		{ to: "/about-us", label: "Who We Are" },
@@ -408,7 +408,7 @@ function Footer() {
 					<Link to="/mountain-guide-services" aria-label="View Salesforce Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Consulting</Link>
 					<Link to="/ai-consulting" aria-label="View AI Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">AI Consulting</Link>
 					<Link to="/system-integration-services" aria-label="View System Integration service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">System Integration</Link>
-					<Link to="/fractional-cto-services" aria-label="View Fractional CTO service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Fractional CTO</Link>
+					<Link to="/fractional-cto-services" aria-label="View Fractional CTO Services" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Fractional CTO Services</Link>
 					<Link to="/contact" aria-label="Contact We Summit Mountains" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Contact Us</Link>
 					<Link to="/privacy" aria-label="Read the We Summit Mountains website privacy policy" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Privacy Policy</Link>
 

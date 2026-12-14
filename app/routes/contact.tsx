@@ -210,7 +210,7 @@ function ContactContent() {
 										<option value="Salesforce Consulting">Salesforce Consulting</option>
 										<option value="AI Consulting">AI Consulting</option>
 										<option value="System Integration">System Integration</option>
-										<option value="Fractional CTO">Fractional CTO</option>
+										<option value="Fractional CTO Services">Fractional CTO Services</option>
 										<option value="Other">Other</option>
 									</select>
 								</div>

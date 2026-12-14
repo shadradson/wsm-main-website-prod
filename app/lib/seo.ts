@@ -59,7 +59,7 @@ export const organizationSchema = {
 		url: SITE_LOGO,
 	},
 	description:
-		"We Summit Mountains is a Dallas-based consulting firm specializing in Salesforce consulting, AI consulting, system integration, fractional CTO, and custom software development.",
+		"We Summit Mountains is a Dallas-based consulting firm specializing in Salesforce consulting, AI consulting, system integration, fractional CTO services, and custom software development.",
 	foundingDate: "2023",
 	address: {
 		"@type": "PostalAddress",
@@ -80,7 +80,7 @@ export const organizationSchema = {
 	knowsAbout: [
 		"Salesforce Consulting",
 		"AI Consulting",
-		"Fractional CTO",
+		"Fractional CTO Services",
 		"Cloud CRM",
 		"System Integration",
 		"Custom Software Development",

@@ -29,7 +29,7 @@ function sanitize(value: unknown, field: string): string {
 		.slice(0, MAX_LEN[field] ?? 255);
 }
 
-const SERVICE_CHOICES = ["Salesforce Consulting", "AI Consulting", "System Integration", "Fractional CTO", "Other"];
+const SERVICE_CHOICES = ["Salesforce Consulting", "AI Consulting", "System Integration", "Fractional CTO Services", "Other"];
 
 export async function action({ request, context }: Route.ActionArgs) {
 	if (request.method !== "POST") {

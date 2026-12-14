@@ -336,7 +336,7 @@ function ServicesOverview() {
 			button_text: "CONNECT EVERYTHING",
 		},
 		{
-			title: "Fractional CTO",
+			title: "Fractional CTO Services",
 			description: "We provide strategic CTO guidance to fast track your business goals.",
 			href: "/fractional-cto-services",
 			alt_text: "Learn about our fractional CTO partnerships",

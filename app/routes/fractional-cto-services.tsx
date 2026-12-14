@@ -13,7 +13,7 @@ import SimpleHero from "~/components/SimpleHero";
 import { CollaborateDiagram, ProcessDiagram } from "~/components/CtoDiagrams";
 import Tag from "~/components/Tag";
 
-const TITLE = "Fractional CTO | We Summit Mountains";
+const TITLE = "Fractional CTO Services | We Summit Mountains";
 const DESCRIPTION =
 	"Long-term strategic technology partnership — we discover your technical constraints, plan for growth, execute, and report on success across your entire business.";
 
@@ -25,8 +25,8 @@ export default function FractionalCtoServices() {
 	return (
 		<>
 			<SimpleHero
-				title1="Fractional"
-				title2="CTO"
+				title1="Fractional CTO"
+				title2="Services"
 				subtitle="Long-term strategic technology partnership: We discover your opportunities for growth, plan the path forward, execute the plan, and report on results across your business."
 				tag="GROW"
 				label="Service"
@@ -68,8 +68,8 @@ function PageHero() {
 							Service
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-							Fractional{" "}
-							<span className="text-brand-sky">CTO</span>
+							Fractional CTO{" "}
+							<span className="text-brand-sky">Services</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
 							A long-term strategic partnership — we discover your technical constraints, identify opportunities
@@ -110,7 +110,7 @@ function WhatWeDoSection() {
 									href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
 									target="_blank"
 									rel="noopener noreferrer"
-									aria-label="Schedule a call about fractional CTO"
+									aria-label="Schedule a call about fractional CTO services"
 									className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 								>
 									LET US GUIDE THE PATH

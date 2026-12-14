@@ -14,7 +14,7 @@ import { buildMeta, SITE_URL, SITE_LOGO, OG_IMAGE } from "~/lib/seo";
 
 const TITLE = "We Summit Mountains | Salesforce & AI Consulting | Dallas, TX";
 const DESCRIPTION =
-	"Salesforce consulting, AI consulting & fractional CTO in Dallas, TX. We Summit Mountains turns complex technology challenges into your competitive advantage.";
+	"Salesforce consulting, AI consulting & fractional CTO services in Dallas, TX. We Summit Mountains turns complex technology challenges into your competitive advantage.";
 
 export function meta({ }: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/" });
@@ -103,7 +103,7 @@ const localBusinessSchema = {
 		itemListElement: [
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Salesforce Consulting" } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "AI Consulting" } },
-			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Fractional CTO" } },
+			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Fractional CTO Services" } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "Cloud CRM Solutions" } },
 			{ "@type": "Offer", itemOffered: { "@type": "Service", name: "System Integration" } },
 		],
@@ -119,7 +119,7 @@ const homeFaqSchema = {
 			name: "What services does We Summit Mountains offer?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "We Summit Mountains offers Salesforce consulting, AI consulting, fractional CTO, cloud CRM solutions, system integration, and custom software development for businesses across the United States.",
+				text: "We Summit Mountains offers Salesforce consulting, AI consulting, fractional CTO services, cloud CRM solutions, system integration, and custom software development for businesses across the United States.",
 			},
 		},
 		{
@@ -398,7 +398,7 @@ function ServicesOverview() {
 			button_text: "CONNECT EVERYTHING",
 		},
 		{
-			title: "Fractional CTO",
+			title: "Fractional CTO Services",
 			description: "We provide strategic CTO guidance to fast track your business goals.",
 			href: "/fractional-cto-services",
 			alt_text: "Learn about our fractional CTO partnerships",
