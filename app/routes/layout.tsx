@@ -358,10 +358,12 @@ function Footer() {
 						<a href="https://www.linkedin.com/company/we-summit-mountains" target="_blank" rel="noreferrer" className="text-white hover:text-wsm-mountain transition-colors" aria-label="LinkedIn">
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
 						</a>
+						{/* YouTube has no address yet. Add the address and remove this comment to show the icon.
 						<a href="#" target="_blank" rel="noreferrer" className="text-white hover:text-wsm-mountain transition-colors" aria-label="YouTube">
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
 						</a>
-						<a href="#" target="_blank" rel="noreferrer" className="text-white hover:text-wsm-mountain transition-colors" aria-label="Salesforce AppExchange">
+						*/}
+						<a href="https://appexchange.salesforce.com/appxListingDetail?listingId=f0b9dba5-7941-4d35-a40f-b506eda2c0cd" target="_blank" rel="noreferrer" className="text-white hover:text-wsm-mountain transition-colors" aria-label="Salesforce AppExchange">
 							<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M10.006 5.415a4.195 4.195 0 013.045-1.306c1.56 0 2.954.856 3.69 2.148a5.173 5.173 0 012.009-.404c2.868 0 5.19 2.337 5.19 5.218 0 2.882-2.322 5.22-5.19 5.22a5.15 5.15 0 01-1.316-.171 4.074 4.074 0 01-3.594 2.147 4.074 4.074 0 01-1.88-.46 4.622 4.622 0 01-3.81 2.022c-2.198 0-4.028-1.542-4.49-3.6a4.166 4.166 0 01-.56.038C1.232 16.267 0 14.71 0 12.818c0-1.263.683-2.467 1.727-3.1a4.498 4.498 0 01-.333-1.691C1.394 5.36 3.763 3 6.71 3c1.37 0 2.63.49 3.296 2.415z" /></svg>
 						</a>
 					</div>
@@ -369,10 +371,12 @@ function Footer() {
 
 				{/* Col 3: Links */}
 				<div className="flex flex-col gap-2 text-sm sm:text-right">
-					<Link to="/expertise" aria-label="View AI Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">AI Consulting</Link>
-					<Link to="/expertise" aria-label="View Salesforce Implementation service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Implementation</Link>
-					<Link to="/expertise" aria-label="View CTO Services" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">CTO Services</Link>
-					<Link to="/expertise" aria-label="View System Integrations service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">System Integrations</Link>
+					<Link to="/mountain-guide-services" aria-label="View Salesforce Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Consulting</Link>
+					<Link to="/ai-consulting" aria-label="View AI Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">AI Consulting</Link>
+					<Link to="/system-integration-services" aria-label="View System Integration service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">System Integration</Link>
+					<Link to="/fractional-cto-services" aria-label="View Fractional CTO service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Fractional CTO</Link>
+					<Link to="/contact" aria-label="Contact We Summit Mountains" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Contact Us</Link>
+					<Link to="/privacy" aria-label="Read the We Summit Mountains website privacy policy" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Privacy Policy</Link>
 
 				</div>
 			</div>
