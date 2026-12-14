@@ -46,14 +46,14 @@ const themeStyles: Record<Theme, {
 		outerBorder: "border-[#ffffff22] ",
 		grid: "",
 		empty: "text-gray-400",
-		cardBg: "bg-gray-800",
+		cardBg: "bg-[#111]",
 		cardBorder: "border-gray-600",
 		starActive: "text-[#FADEBF]",
 		starInactive: "text-gray-600",
 		testimonial: "text-gray-300",
 		name: "text-white",
 		detail: "text-gray-200",
-		divider: "border-gray-800",
+		divider: "border-[#111]",
 	},
 	light: {
 		wrapper: "bg-gradient-to-b from-wsm-glacier to-gray-100",
@@ -139,7 +139,8 @@ export default function CsatCardSection({
 										{surveys.map((survey) => (
 											<div
 												key={survey.sf_id}
-												className="flex-1 min-w-[30%] grow group"
+												// One card per row on a phone, two on a tablet, three on desktop (three was the only layout before).
+												className="flex-1 min-w-full sm:min-w-[45%] lg:min-w-[30%] grow group"
 											>
 												{/* Card body */}
 												<div className={`${s.cardBg} flex flex-col justify-center gap-2 h-full w-full relative z-10 p-6`}>

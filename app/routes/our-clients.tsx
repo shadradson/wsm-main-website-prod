@@ -56,6 +56,7 @@ export default function OurClients() {
 				id="our-clients-csat"
 				dots={true}
 				theme="dark"
+				headerAlign="left"
 			/>
 			<ArticleCardSection
 				id="implementations-grid"
