@@ -15,6 +15,8 @@ interface SimplePillSectionProps {
     subtitle?: string;
     imageUrl?: string;
     imageAlt?: string;
+    // One line of text below the image.
+    imageCaption?: string;
     imageShadow?: string;
     tag?: string;
     type?: "pills" | "imgpills";
@@ -22,7 +24,7 @@ interface SimplePillSectionProps {
     dots?: string;
 }
 
-export default function SimplePillSection({ pills, title1, title2, tag, subtitle, imageUrl, imageAlt, imageShadow = "false", type, theme = "dark", dots }: SimplePillSectionProps) {
+export default function SimplePillSection({ pills, title1, title2, tag, subtitle, imageUrl, imageAlt, imageCaption, imageShadow = "false", type, theme = "dark", dots }: SimplePillSectionProps) {
     const sectionRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
@@ -92,8 +94,11 @@ export default function SimplePillSection({ pills, title1, title2, tag, subtitle
                                 {/* Image */}
                                 {imageUrl ? (
                                     <div className="flex-1 max-w-full sm:max-w-[30%]">
-                                        <div className={`flex justify-end p-4`}>
+                                        <div className={`flex flex-col items-end p-4`}>
                                             <img src={imageUrl} alt={imageAlt} className={`max-w-[200px] max-h-[200px] min-h-[80px] ${imageShadowClass}`} />
+                                            {imageCaption && (
+                                                <p className={`mt-8 whitespace-nowrap text-sm font-semibold ${theme === "light" ? "text-gray-800" : "text-gray-200"}`}>{imageCaption}</p>
+                                            )}
                                         </div>
                                     </div>
                                 ) : (

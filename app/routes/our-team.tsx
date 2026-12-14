@@ -3,10 +3,8 @@ import { Link, useLoaderData } from "react-router";
 import { buildMeta, SITE_URL } from "~/lib/seo";
 import { PUBLISHED, LINKED_ARTICLE, HIDDEN_ARTICLE } from "~/lib/linkedArticles";
 import Transition from "~/components/Transition";
-import SimpleTextSection from "~/components/SimpleTextSection";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import SimplePillSection from "~/components/SimplePillSection";
-import Stats from "~/components/StatSection";
 import { CERTIFICATIONS } from "~/lib/certifications";
 
 interface TeamMember {
@@ -77,35 +75,6 @@ export default function OurTeam() {
 			<OurTeamHero />
 			<TeamGrid />
 
-			<Stats
-				stats={[
-					{
-						label: "Certifications",
-						value: "30",
-					},
-					{
-						label: "Years Experience",
-						value: String(totalYearsExperience || "22"),
-					},
-					{
-						label: "Cats",
-						value: "5",
-					},
-					{
-						label: "Dogs",
-						value: "5",
-					},
-					{
-						label: "People Who Juggle",
-						value: "1",
-					},
-				]}
-				title=""
-				subtitle=""
-				tag=""
-				theme="blue"
-				dots="true"
-			/>
 			<Transition
 				type="text"
 				text="WE ARE"
@@ -132,7 +101,8 @@ export default function OurTeam() {
 				theme="light"
 				dots="true"
 				imageUrl="/images/Salesforce_Partner_cert_shield.svg"
-				imageAlt="Salesforce Certified Partner"
+				imageAlt="Salesforce Partner"
+				imageCaption="A Salesforce partner since 2023"
 				imageShadow="true"
 			/>
 			<Transition
@@ -146,53 +116,81 @@ export default function OurTeam() {
 				type="text"
 				text="MISSION"
 				textpos="bot"
-				textcolor="#036588"
+				textcolor="#F3F4F6"
 				bgtop="#000"
 			/>
-			<SimpleTextSection
-				theme="blue"
-				type="2bar"
-				title1="THE WSM"
-				title2="MISSION"
-				tag="TRUE NORTH"
-				subtitle="is to unlock the growth potential of the people and businesses we work with. We do this by growing the technical expertise, industry knowledge, and professional excellence of our team members in order to provide customers with real business value through the completion of software projects that make their business better."
-				imageUrl="/images/MountainCompass.svg"
-			/>
-			<Transition
-				type="text"
-				text="VALUES"
-				textpos="bot"
-				textcolor="#F3F4F6"
-				bgtop="#036588"
-			/>
-			<SimpleTextSection
-				theme="light"
-				type="VCards"
-				title1="OUR CORE VALUES"
-				title2="THAT DRIVE US"
-				subtitle="These principles guide everything we do and every solution we build."
-				cards={[
-					{
-						title1: "We Climb to Grow",
-						tag: "IMPROVEMENT",
-						subtitle:
-							"There is no final destination. Growth is the Goal. Behind mountains are more mountains.",
-					},
-					{
-						title1: "We Keep Climbing",
-						tag: "TENACITY",
-						subtitle:
-							"We know this is an infinite game where the only way we lose is if we quit.",
-					},
-					{
-						title1: "We All Climb Together",
-						tag: "TEAMWORK",
-						subtitle:
-							"We are a team all moving towards the same goal. We all do our best to carry our own weight and to support each other.",
-					},
-				]}
-			/>
+			<MissionValues />
 		</>
+	);
+}
+
+const CORE_VALUES = [
+	{
+		tag: "IMPROVEMENT",
+		title: "We Climb to Grow",
+		text: "There is no final destination. Growth is the Goal. Behind mountains are more mountains.",
+	},
+	{
+		tag: "TENACITY",
+		title: "We Keep Climbing",
+		text: "We know this is an infinite game where the only way we lose is if we quit.",
+	},
+	{
+		tag: "TEAMWORK",
+		title: "We All Climb Together",
+		text: "We are a team all moving towards the same goal. We all do our best to carry our own weight and to support each other.",
+	},
+];
+
+const ABOUT_STATS = [
+	{ value: "2023", label: "Founded" },
+	{ value: "500+", label: "Solutions Delivered" },
+	{ value: "30+", label: "Certifications" },
+];
+
+// Mission, core values and three stats in one section.
+// Desktop: mission panel (two thirds) beside the stacked values, stats row below.
+// Mobile: everything stacks in one column.
+function MissionValues() {
+	return (
+		<section id="mission-values" className="bg-gray-100">
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 flex flex-col gap-6">
+				<div className="flex flex-col lg:flex-row gap-6">
+					<div className="lg:w-[calc(66.667%-0.5rem)] bg-wsm-cliff text-white p-6 sm:p-10 lg:p-12 flex flex-col md:flex-row items-center gap-8">
+						<div className="flex-1 flex flex-col gap-4">
+							<p className="text-sm font-bold tracking-[0.2em] text-brand-sky">TRUE NORTH</p>
+							<h2 className="text-3xl sm:text-4xl md:text-5xl font-bold">
+								THE WSM <span className="text-brand-peach">MISSION:</span>
+							</h2>
+							<p className="text-xl sm:text-2xl font-bold leading-snug text-white">
+								Unlock the growth potential of the people and businesses we work with.
+							</p>
+							<p className="text-base leading-relaxed text-gray-200">
+								We do this by growing the technical expertise, industry knowledge, and professional excellence of our team members in order to provide customers with real business value through the completion of software projects that make their business better.
+							</p>
+						</div>
+						<img src="/images/MountainCompass.svg" alt="" className="w-40 sm:w-48 md:w-56 lg:w-64 shrink-0" />
+					</div>
+					<div className="lg:w-[calc(33.333%-1rem)] flex flex-col gap-6">
+						{CORE_VALUES.map((value) => (
+							<div key={value.title} className="flex-1 bg-white border-3 border-solid border-gray-200 p-6">
+								<p className="text-xs font-bold tracking-[0.2em] text-wsm-cliff">{value.tag}</p>
+								<h3 className="text-2xl font-bold text-gray-900 mt-1">{value.title}</h3>
+								<p className="text-base leading-relaxed text-gray-600 mt-2">{value.text}</p>
+							</div>
+						))}
+					</div>
+				</div>
+				<div className="flex flex-row gap-2 sm:gap-6">
+					{ABOUT_STATS.map((stat) => (
+						<div key={stat.label} className="flex-1 min-w-0 bg-white border-3 border-solid border-gray-200 px-1 py-5 sm:px-4 sm:py-8 text-center">
+							<p className="text-3xl sm:text-5xl lg:text-6xl font-bold text-gray-900">{stat.value}</p>
+							<p className="text-xs sm:text-base font-bold text-gray-700 mt-2">{stat.label}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
 	);
 }
 
@@ -314,13 +312,13 @@ function TeamGrid() {
 											</Link>
 										)
 										: ({ children }: { children: React.ReactNode }) => (
-											<div className="w-full sm:w-[calc(50%-1.5rem)] md:w-[calc(33%-1.5rem)] min-w-[340px] grow group border-x-0 sm:border-x-4 border-y-4 border-solid border-[#ffffff22] transition-all">
+											<div className="w-full sm:w-[calc(50%-1.5rem)] md:w-[calc(33%-1.5rem)] min-w-[340px] group">
 												{children}
 											</div>
 										);
 									return (
 										<Wrapper key={member.sf_id}>
-											<div className="h-full rounded-[2rem] border-x-0 sm:border-x-4 border-y-4 border-solid border-[#6DE4F600] hover:border-[#6DE4F6ff] transition-all cursor-pointer no-underline text-inherit p-4">
+											<div className={`h-full rounded-[2rem] border-x-0 sm:border-x-4 border-y-4 border-solid border-[#6DE4F600] ${member.bio_article_id ? "hover:border-[#6DE4F6ff] transition-all cursor-pointer" : ""} no-underline text-inherit p-4`}>
 												<div className="flex flex-col h-full relative z-10">
 													{/* Top row: photo left, name/title right */}
 													<div className="flex items-center flex-col">
