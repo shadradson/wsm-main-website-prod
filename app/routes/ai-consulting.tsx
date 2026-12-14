@@ -82,10 +82,16 @@ function WhatWeDoSection({ articleRefs }: { articleRefs: ArticleRef[] }) {
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="flex flex-col lg:flex-row gap-16 items-start">
 						<div className="lg:w-1/2">
-							<SectionHeaderText title1="AI THAT WORKS" title2="IN THE REAL WORLD" subtitle="
+							{/* Same label, heading and text styles as the Salesforce Consulting and System Integration pages */}
+							<p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">What We Do</p>
+							<h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
+								AI That Works in the Real World
+							</h2>
+							<p className="text-gray-600 leading-relaxed mb-8">
 								We build AI solutions tailored to your data, your processes, and your goals — whether that
 								means running models on-premise, or deploying cloud-based agents that integrate
-								with your existing stack. We make AI work for you." theme="light" vertAlign="top" horzAlign="left" noPad="true" titlemultiline="true"/>
+								with your existing stack. We make AI work for you.
+							</p>
 							<a
 								href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
 								target="_blank"
