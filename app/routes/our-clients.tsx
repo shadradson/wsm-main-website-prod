@@ -1,76 +1,73 @@
-import type { Route } from "./+types/success-stories";
+import type { Route } from "./+types/our-clients";
 import { useLoaderData } from "react-router";
 import ParticleDots from "~/components/ParticleDots";
 import { WSM_LOGO_PATH } from "~/lib/svgPaths";
 import ArticleCardSection from "~/components/ArticleCardSection";
 import { buildMeta } from "~/lib/seo";
-import type { Article } from "~/lib/types";
+import CsatCardSection from "~/components/CsatCardSection";
+import { WEBSITE_CSAT_SURVEYS_SQL } from "~/lib/csatSurveys.server";
+import type { Article, CsatSurvey } from "~/lib/types";
 
-const TITLE = "Customer Success Stories | We Summit Mountains";
+const TITLE = "Our Clients | We Summit Mountains";
 const DESCRIPTION =
-	"Read how real clients have transformed their businesses with We Summit Mountains — Salesforce, AI, and beyond.";
+	"70+ companies have trusted We Summit Mountains with their software processes since 2023. See the insurance, finance, healthcare and legal companies we build for.";
 
 export function meta({}: Route.MetaArgs) {
-	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/success-stories" });
+	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/our-clients" });
 }
 
+// Card order: current customers first (a project still in progress leads), then the newest project end date.
 export async function loader({ context }: Route.LoaderArgs) {
 	const db = context.cloudflare.env.DB;
 
-	const [{ results: successResults }, { results: implResults }] = await Promise.all([
-		db.prepare(
-			`SELECT sf_id, name, subtitle, short_description, article_body, html_body,
-				article_category, subcategory, author_first_name, author_last_name, author_title,
-				splash_image_url, splash_image_background, publish_status, article_order,
-				vertical_product, admin_approval
-			FROM articles
-			WHERE article_category = 'Customer Success Story'
-				AND admin_approval = 1
-				AND publish_status = 'Published'
-			ORDER BY article_order ASC`
-		).all<Article>(),
-		db.prepare(
-			`SELECT sf_id, name, subtitle, short_description, article_body, html_body,
-				article_category, subcategory, author_first_name, author_last_name, author_title,
-				splash_image_url, splash_image_background, publish_status, article_order,
-				vertical_product, admin_approval
-			FROM articles
-			WHERE article_category = 'Successful Implementation'
-				AND admin_approval = 1
-				AND publish_status = 'Published'
-			ORDER BY article_order ASC`
-		).all<Article>(),
-	]);
+	// One grid. No card on this page has a link (no_detail = 1).
+	const { results: implResults } = await db.prepare(
+		`SELECT sf_id, name, subtitle, short_description, article_body, html_body,
+			article_category, subcategory, author_first_name, author_last_name, author_title,
+			splash_image_url, splash_image_background, publish_status, article_order,
+			vertical_product, admin_approval,
+			1 AS no_detail
+		FROM articles
+		WHERE admin_approval = 1
+			AND publish_status = 'Published'
+			AND (article_category = 'Successful Implementation'
+				OR (article_category = 'Customer Success Story'
+					AND length(trim(COALESCE(article_body, '') || COALESCE(html_body, ''))) > 0))
+		ORDER BY client_is_current DESC,
+			CASE WHEN project_end_date IS NULL THEN client_is_current ELSE 0 END DESC,
+			project_end_date DESC, article_order ASC`
+	).all<Article>();
 
-	return { articles: successResults ?? [], implArticles: implResults ?? [] };
+	const { results: csatResults } = await db.prepare(WEBSITE_CSAT_SURVEYS_SQL).all<CsatSurvey>();
+
+	return { implArticles: implResults ?? [], csatSurveys: csatResults ?? [] };
 }
 
-export default function SuccessStories() {
-	const { articles, implArticles } = useLoaderData<typeof loader>();
+export default function OurClients() {
+	const { implArticles, csatSurveys } = useLoaderData<typeof loader>();
 	return (
 		<>
 			<PageHero />
-			<ArticleCardSection
-				id="stories-grid"
-				title1="OUR CLIENT'S"
-				title2="SUCCESS STORIES"
-				subtitle="Hear directly from the clients we've helped achieve their goals."
-				articles={articles}
-				emptyText="No success stories yet."
+			<CsatCardSection
+				surveys={csatSurveys}
+				title1="WHAT OUR"
+				title2="CLIENTS SAY"
+				subtitle="Real feedback from the people at the tops of their mountains."
+				id="our-clients-csat"
+				dots={true}
 				theme="dark"
-				dots
-				trail="success-stories"
 			/>
 			<ArticleCardSection
 				id="implementations-grid"
-				title1="SUCCESSFUL"
-				title2="IMPLEMENTATIONS"
-				subtitle="See the solutions we've delivered! Built right, on time, and built to last."
+				title1="THE COMPANIES"
+				title2="WE BUILD FOR"
+				subtitle="Insurance, finance, healthcare, legal and more."
 				articles={implArticles}
 				emptyText="No implementation stories yet."
 				theme="dark"
 				dots
-				trail="success-stories"
+				trail="our-clients"
+				cardType="client"
 			/>
 		</>
 	);
@@ -102,15 +99,14 @@ function PageHero() {
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="max-w-3xl">
 						<p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">
-							Success Stories
+							Our Clients
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
 							Our Clients,{" "}
 							<span className="text-brand-sky">Their Wins</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
-							Real stories from real clients — see how We Summit Mountains
-							has helped organizations unlock the full potential of their technology.
+							70+ companies have trusted us with their software processes since 2023.
 						</p>
 					</div>
 				</div>
