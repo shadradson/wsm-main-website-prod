@@ -2,6 +2,8 @@ import type { Route } from "./+types/mountain-guide-services";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import SimplePillSection from "~/components/SimplePillSection";
+import { CERTIFICATIONS } from "~/lib/certifications";
 
 const TITLE = "Salesforce Consulting | We Summit Mountains";
 const DESCRIPTION =
@@ -17,6 +19,19 @@ export default function MountainGuideServices() {
 			<PageHero />
 			<WhatWeDoSection />
 			<WhatsIncludedSection />
+			{/* The same Salesforce Partner and certifications section as on Who We Are. */}
+			<SimplePillSection
+				pills={CERTIFICATIONS}
+				title1="CERTIFIED"
+				title2="PROFESSIONALS"
+				subtitle="Our team maintains the industry's most respected certifications to deliver the highest quality solutions."
+				tag=""
+				type="pills"
+				theme="light"
+				dots="true"
+				imageUrl="/images/Salesforce_Partner_cert_shield.svg"
+				imageAlt="Salesforce Certified Partner"
+			/>
 		</>
 	);
 }
@@ -139,6 +154,8 @@ function WhatsIncludedSection() {
 		"Sales Cloud",
 		"Service Cloud",
 		"Experience Cloud",
+		"Data Cloud (Data 360)",
+		"Marketing Cloud",
 		"Flow Automation",
 		"Apex Development",
 		"Agentforce Integration",

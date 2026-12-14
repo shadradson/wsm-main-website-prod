@@ -80,7 +80,7 @@ export default function SimplePillSection({ pills, title1, title2, tag, subtitle
                     <div className="py-20 lg:py-28">
                         <div className="max-w-7xl mx-auto py-8 relative">
                             <div className="flex flex-row flex-wrap">
-                                <div className="flex-1 max-w-[70%]">
+                                <div className="flex-1 min-w-full sm:min-w-0 max-w-[70%]">
                                     <SectionHeaderText
                                         title1={title1}
                                         title2={title2}
@@ -103,9 +103,9 @@ export default function SimplePillSection({ pills, title1, title2, tag, subtitle
 
                             <div className="flex flex-wrap justify-center">
                                 {pills.map((pill) => (
-                                    <div key={pill.buttontext} className="p-1 sm:p-2 flex-1 flex justify-center min-w-[360px] sm:min-w-auto">
+                                    <div key={pill.buttontext} className="p-1 sm:p-2 flex-1 flex justify-center min-w-full sm:min-w-auto">
                                         <div className="px-5 py-2.5 bg-gray-50 rounded-full shadow-md shadow-md h-[100%] flex items-center justify-center w-full sm:w-fit min-w-[120px]">
-                                            <span className="text-sm font-[700] text-gray-700 whitespace-nowrap">
+                                            <span className="text-sm font-[700] text-gray-700 text-center sm:whitespace-nowrap">
                                                 {pill.buttontext}
                                             </span>
                                         </div>

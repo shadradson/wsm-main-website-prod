@@ -7,6 +7,7 @@ import SimpleTextSection from "~/components/SimpleTextSection";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import SimplePillSection from "~/components/SimplePillSection";
 import Stats from "~/components/StatSection";
+import { CERTIFICATIONS } from "~/lib/certifications";
 
 interface TeamMember {
 	sf_id: string;
@@ -122,24 +123,7 @@ export default function OurTeam() {
 				dots="true"
 			/>
 			<SimplePillSection
-				pills={[
-					{ "buttontext": "Salesforce Certified Platform Administrator" },
-					{ "buttontext": "Salesforce Certified Platform Administrator II" },
-					{ "buttontext": "Salesforce Certified Platform App Builder" },
-					{ "buttontext": "Salesforce Certified Platform Developer" },
-					{ "buttontext": "Salesforce Certified Platform Foundations" },
-					{ "buttontext": "Salesforce Certified Application Architect" },
-					{ "buttontext": "Salesforce Certified Platform Data Architect" },
-					{ "buttontext": "Salesforce Certified Platform Sharing and Visibility Architect" },
-					{ "buttontext": "Salesforce Certified Agentforce Specialist" },
-					{ "buttontext": "Salesforce Certified Agentforce Sales Consultant" },
-					{ "buttontext": "Salesforce Certified Agentforce Service Consultant" },
-					{ "buttontext": "Salesforce Certified Experience Cloud Consultant" },
-					{ "buttontext": "Salesforce Certified CPQ Administrator" },
-					{ "buttontext": "Salesforce Certified Business Analyst" },
-					{ "buttontext": "Claude Certified Developer: Foundations" },
-					{ "buttontext": "Claude Certified Architect: Foundations" },
-				]}
+				pills={CERTIFICATIONS}
 				title1="CERTIFIED"
 				title2="PROFESSIONALS"
 				subtitle="Our team maintains the industry's most respected certifications to deliver the highest quality solutions."
