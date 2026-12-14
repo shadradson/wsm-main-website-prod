@@ -1,11 +1,6 @@
 /**
- * Renders a grid of CSAT survey cards (account name, star rating, reviewer,
- * and an optional link to the corresponding testimonial article).
- *
- * The testimonial link is populated upstream by joining article_references
- * on csat_survey_id where parent_relationship_type = 'Testimonial'.
+ * Renders a grid of CSAT survey cards (account name, star rating, reviewer).
  */
-import { Link } from "react-router";
 import type { CsatSurvey } from "~/lib/types";
 import SectionHeaderText from "./SectionHeaderText";
 import Tag from "./Tag";
@@ -156,37 +151,23 @@ export default function CsatCardSection({
 														</div>
 													)}
 
-													{/* Reviewer footer: name, title, and optional testimonial link */}
+													{/* Blurb: shown only on cards whose survey has one */}
+													{survey.website_testimonial_blurb?.trim() && (
+														<p className={`${s.testimonial} text-sm leading-relaxed italic text-center mb-3`}>
+															{survey.website_testimonial_blurb.trim()}
+														</p>
+													)}
+
+													{/* Reviewer footer: name and title */}
 													<div className={`border-t ${s.divider}`}>
 														<p className={`${s.name} font-bold text-sm text-center`}>
 															{survey.first_name} {survey.last_name}
 														</p>
 														{survey.title && <p className={`${s.detail} text-xs  text-center`}>{survey.title}</p>}
 
-														{/* Only rendered when a Testimonial article reference is linked
-															to this CSAT survey (resolved upstream in the loader). */}
-														{survey.testimonial_article_id && (
-															<div className="flex justify-center mt-3">
-																<Link
-																	to={`/article/${survey.testimonial_article_id}`}
-																	className="inline-flex items-center gap-1 px-3 py-1 text-xs font-medium text-white bg-brand-blue hover:bg-brand-sky transition-colors"
-																>
-																	Read Testimonial
-																	<svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-																		<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-																	</svg>
-																</Link>
-															</div>
-														)}
 													</div>
 												</div>
 
-												{/* Reserved: pull-quote blurb — kept commented while design is finalized. */}
-												{/*survey.website_testimonial_blurb && (
-														<p className={`${s.testimonial} text-sm leading-relaxed italic mb-4 overflow-y-clip`}>
-															"{survey.website_testimonial_blurb}"
-														</p>
-													)*/}
 
 											</div>
 										))}
