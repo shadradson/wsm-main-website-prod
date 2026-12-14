@@ -100,7 +100,11 @@ function Header() {
 									<NavLink
 										to={link.to}
 										end={link.to === "/"}
-										onClick={() => { setMobileOpen(false); setOpenDropdown(null); }}
+										// An item with a sub-menu only opens the sub-menu. Its own page is a link inside the sub-menu.
+										onClick={(e) => {
+											if (link.children) { e.preventDefault(); setOpenDropdown(openDropdown === link.to ? null : link.to); }
+											else { setMobileOpen(false); setOpenDropdown(null); }
+										}}
 										className={({ isActive }) =>
 											`flex-1 block px-4 py-3 text-sm font-medium transition-colors ${isActive
 												? "text-brand-sky bg-white/10"
@@ -190,15 +194,17 @@ function Header() {
 						{/* Desktop nav: centered when logo hidden, right-aligned when logo shows */}
 						<nav id="desktop-nav" className="hidden lg:flex items-center gap-1 transition-all duration-300 ml-auto">
 							{navLinks.map((link) => (
-								<div key={link.to} className="relative group">
+								<div key={link.to} className="relative group" onMouseLeave={() => setOpenDropdown(null)}>
 									<NavLink
 										to={link.to}
 										end={link.to === "/"}
+										// An item with a sub-menu only opens the sub-menu (hover, or click for touch screens and keyboards).
+										onClick={(e) => { if (link.children) { e.preventDefault(); setOpenDropdown(openDropdown === link.to ? null : link.to); } }}
 										className={({ isActive }) =>
 											`px-4 py-2 text-sm font-medium transition-colors inline-flex items-center gap-1 ${isActive
 												? "text-brand-sky bg-white/10"
 												: "text-gray-300 hover:text-white hover:bg-white/5"
-											}`
+											}${link.children ? " cursor-default" : ""}`
 										}
 									>
 										{link.label}
@@ -209,7 +215,7 @@ function Header() {
 										)}
 									</NavLink>
 									{link.children && (
-										<div className="absolute top-full left-0 hidden group-hover:block pt-1 min-w-[200px]">
+										<div onClick={() => setOpenDropdown(null)} className={`absolute top-full left-0 ${openDropdown === link.to ? "block" : "hidden group-hover:block"} pt-1 min-w-[200px]`}>
 											<div className="bg-black border border-white/10 py-2">
 												{link.overview && (
 													<NavLink
