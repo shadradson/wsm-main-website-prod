@@ -6,6 +6,7 @@ import Transition from "~/components/Transition";
 import SplashSection from "~/components/SplashSection";
 import ProcessSection from "~/components/ProcessSection";
 import SimplePillSection from "~/components/SimplePillSection";
+import PillGroupSection from "~/components/PillGroupSection";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import { Link, useLoaderData } from "react-router";
 import SimpleButton from "~/components/SimpleButton";
@@ -13,7 +14,7 @@ import Tag from "~/components/Tag";
 
 const TITLE = "Salesforce & AI Consulting Services | We Summit Mountains";
 const DESCRIPTION =
-	"Expert Salesforce implementation, AI consulting, cloud CRM, system integrations & custom software development. Free discovery call. Dallas, TX.";
+	"Expert Salesforce consulting, AI consulting, cloud CRM, system integrations & custom software development. Free discovery call. Dallas, TX.";
 
 export function meta({ }: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/expertise" });
@@ -39,7 +40,7 @@ const servicesSchema = {
 		itemListElement: [
 			{
 				"@type": "ListItem", position: 1,
-				item: { "@type": "Service", name: "Salesforce Implementation & Optimization", provider: { "@id": `${SITE_URL}/#organization` }, description: "End-to-end Salesforce implementation, customization, and optimization for Sales Cloud, Service Cloud, and more." },
+				item: { "@type": "Service", name: "Salesforce Consulting", provider: { "@id": `${SITE_URL}/#organization` }, description: "End-to-end Salesforce consulting, customization, and optimization for Sales Cloud, Service Cloud, and more." },
 			},
 			{
 				"@type": "ListItem", position: 2,
@@ -47,11 +48,11 @@ const servicesSchema = {
 			},
 			{
 				"@type": "ListItem", position: 3,
-				item: { "@type": "Service", name: "System Integrations", provider: { "@id": `${SITE_URL}/#organization` }, description: "Connect Salesforce with your existing tools, ERPs, and data platforms for a seamless data ecosystem." },
+				item: { "@type": "Service", name: "System Integration", provider: { "@id": `${SITE_URL}/#organization` }, description: "Connect Salesforce with your existing tools, ERPs, and data platforms for a seamless data ecosystem." },
 			},
 			{
 				"@type": "ListItem", position: 4,
-				item: { "@type": "Service", name: "AI Consulting & Implementation", provider: { "@id": `${SITE_URL}/#organization` }, description: "Practical AI strategy and implementation including Agentforce, Einstein AI, and custom agentic AI solutions." },
+				item: { "@type": "Service", name: "AI Consulting", provider: { "@id": `${SITE_URL}/#organization` }, description: "Practical AI strategy and implementation including Agentforce, Einstein AI, and custom agentic AI solutions." },
 			},
 			{
 				"@type": "ListItem", position: 5,
@@ -85,7 +86,7 @@ export default function Expertise() {
 					},
 					{
 						title1: "SALESFORCE",
-						title2: "IMPLEMENTATION",
+						title2: "CONSULTING",
 						subtitle: "We design, build, and optimize Salesforce solutions that align perfectly with your business processes. Whether you're starting fresh or optimizing an existing org, our certified consultants deliver systems that drive adoption and results.",
 						haslink: true,
 						buttontext: "FULL SEND SALESFORCE",
@@ -137,7 +138,7 @@ export default function Expertise() {
 						step: "02",
 						title: "Climb",
 						subtitle: "Build / Testing",
-						description: "We start climbing. Quick wins, demos, and testing together allow us to remain flexible and show immense value without long nerve wracking waiting periods.",
+						description: "We start climbing. Quick wins, demos, and testing together allow us to remain flexible and show immense value without long nerve-racking waiting periods.",
 					},
 					{
 						step: "03",
@@ -153,32 +154,95 @@ export default function Expertise() {
 					},
 				]}
 			/>
-			<SimplePillSection
-				pills={[
-					{ "buttontext": "AgenticWorkflows" },
-					{ "buttontext": "Salesforce" },
-					{ "buttontext": "Lightning Web Components" },
-					{ "buttontext": "Apex" },
-					{ "buttontext": "Einstein AI" },
-					{ "buttontext": "Agentforce" },
-					{ "buttontext": "MuleSoft" },
-					{ "buttontext": "React" },
-					{ "buttontext": "Node.js" },
-					{ "buttontext": "Cloudflare" },
-					{ "buttontext": "REST APIs" },
-					{ "buttontext": "n8n" },
-					{ "buttontext": "Payment Systems" },
-					{ "buttontext": "Credit Scoring" },
-					{ "buttontext": "AI Data Tools" },
-					{ "buttontext": "make.com" },
+			<PillGroupSection
+				groups={[
+					{
+						title: "Salesforce",
+						pills: [
+							{ "buttontext": "Salesforce" },
+							{ "buttontext": "Sales Cloud" },
+							{ "buttontext": "Service Cloud" },
+							{ "buttontext": "Experience Cloud" },
+							{ "buttontext": "Financial Services Cloud" },
+							{ "buttontext": "Data Cloud" },
+							{ "buttontext": "Account Engagement" },
+							{ "buttontext": "Marketing Cloud" },
+							{ "buttontext": "Salesforce CPQ" },
+							{ "buttontext": "Revenue Cloud" },
+							{ "buttontext": "Field Service" },
+							{ "buttontext": "OmniStudio" },
+							{ "buttontext": "CRM Analytics" },
+							{ "buttontext": "Tableau" },
+							{ "buttontext": "Slack" },
+							{ "buttontext": "Salesforce Flow" },
+							{ "buttontext": "Lightning Web Components" },
+							{ "buttontext": "Apex" },
+							{ "buttontext": "Visualforce" },
+							{ "buttontext": "Reports and Dashboards" },
+							{ "buttontext": "Data Migration" },
+						],
+					},
+					{
+						title: "AI",
+						pills: [
+							{ "buttontext": "Agentic Workflows" },
+							{ "buttontext": "Agentforce" },
+							{ "buttontext": "Einstein AI" },
+							{ "buttontext": "Prompt Builder" },
+							{ "buttontext": "Claude" },
+							{ "buttontext": "OpenAI" },
+							{ "buttontext": "Model Context Protocol" },
+							{ "buttontext": "AI Data Tools" },
+						],
+					},
+					{
+						title: "Integration and Automation",
+						pills: [
+							{ "buttontext": "MuleSoft" },
+							{ "buttontext": "Workato" },
+							{ "buttontext": "n8n" },
+							{ "buttontext": "Make.com" },
+							{ "buttontext": "Zapier" },
+							{ "buttontext": "REST APIs" },
+						],
+					},
+					{
+						title: "Cloud and Development",
+						pills: [
+							{ "buttontext": "AWS" },
+							{ "buttontext": "Azure" },
+							{ "buttontext": "Cloudflare" },
+							{ "buttontext": "Snowflake" },
+							{ "buttontext": "React" },
+							{ "buttontext": "Node.js" },
+							{ "buttontext": "Python" },
+						],
+					},
+					{
+						title: "Business Systems",
+						pills: [
+							{ "buttontext": "Microsoft 365" },
+							{ "buttontext": "Google Workspace" },
+							{ "buttontext": "QuickBooks" },
+							{ "buttontext": "Stripe" },
+							{ "buttontext": "Twilio" },
+							{ "buttontext": "Payment Systems" },
+							{ "buttontext": "Credit Scoring" },
+							{ "buttontext": "Document Generation" },
+							{ "buttontext": "E-Signature" },
+							{ "buttontext": "Email and Calendar Sync" },
+							{ "buttontext": "Telephony and SMS" },
+						],
+					},
+				]}
+				lastPills={[
+					{ "buttontext": "And more!", "highlight": true },
 				]}
 				title1="TECH WE"
 				title2="SUMMIT"
 				subtitle="We leverage the best tools and platforms to deliver exceptional results."
-				tag=""
-				type="pills"
-			theme= "light"
-			dots="true"
+				theme="light"
+				footnote="Don't see your system? If it has an API, we can connect it."
 			/>
 		</>
 	);
@@ -222,7 +286,7 @@ function PageHero() {
 							<span className="text-brand-sky">With You</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
-							From Salesforce implementation to AI strategy, we bring
+							From Salesforce consulting to AI strategy, we bring
 							the technical depth and business acumen to solve your
 							toughest challenges.
 						</p>
@@ -236,8 +300,20 @@ function PageHero() {
 function ServicesOverview() {
 	const services = [
 		{
+			title: "Salesforce Consulting",
+			description: "Scalable Salesforce solutions tailored to your business.",
+			href: "/mountain-guide-services",
+			alt_text: "Learn about our Salesforce consulting successes",
+			icon: (
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+				</svg>
+			),
+			button_text: "IMPLEMENT SALESFORCE",
+		},
+		{
 			title: "AI Consulting",
-			description: "Strategic Artificial Intelligence Implementation. We know AI",
+			description: "Strategic Artificial Intelligence Implementation. We know AI.",
 			href: "/ai-consulting",
 			alt_text: "Learn about our AI consulting services",
 			icon: (
@@ -248,31 +324,7 @@ function ServicesOverview() {
 			button_text: "LEARN ABOUT AI",
 		},
 		{
-			title: "CTO Fractional Services",
-			description: "We provide strategic CTO guidance to fast track your business goals.",
-			href: "/fractional-cto-services",
-			alt_text: "Learn about our fractional CTO partnerships",
-			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-				</svg>
-			),
-			button_text: "HOW WE GROW YOUR BUSINESS",
-		},
-		{
-			title: "Salesforce Implementation",
-			description: "Scalable Salesforce solutions tailored to your business.",
-			href: "/mountain-guide-services",
-			alt_text: "Learn about our Salesforce implementation successes",
-			icon: (
-				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
-				</svg>
-			),
-			button_text: "IMPLEMENT SALESFORCE",
-		},
-		{
-			title: "System Integrations",
+			title: "System Integration",
 			description: "Robust integrations that eliminate data silos and automate workflows.",
 			href: "/system-integration-services",
 			alt_text: "Learn about how we connect your systems",
@@ -282,6 +334,18 @@ function ServicesOverview() {
 				</svg>
 			),
 			button_text: "CONNECT EVERYTHING",
+		},
+		{
+			title: "Fractional CTO",
+			description: "We provide strategic CTO guidance to fast track your business goals.",
+			href: "/fractional-cto-services",
+			alt_text: "Learn about our fractional CTO partnerships",
+			icon: (
+				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+				</svg>
+			),
+			button_text: "HOW WE GROW YOUR BUSINESS",
 		},
 	];
 
@@ -326,9 +390,6 @@ function ServicesOverview() {
 						))}
 					</div>
 
-					<div className="text-center mt-12">
-						<SimpleButton link="/expertise" aria_label="Explore Our Services" button_text="EXPLORE OUR SERVICES" />
-					</div>
 				</div>
 				<div className="flex-1 pattern-bg-dots"></div>
 			</div>
