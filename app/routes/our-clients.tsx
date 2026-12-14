@@ -75,10 +75,10 @@ export default function OurClients() {
 
 function PageHero() {
 	return (
-		<section id="stories-hero" className="bg-gradient-to-br from-black to-wsm-mountain min-h-[66vh] relative overflow-hidden">
+		<section id="stories-hero" className="bg-gradient-to-br from-black to-wsm-mountain relative overflow-hidden">
 			<div className="hidden md:block">
 				<ParticleDots
-					particleCount={600}
+					particleCount={330}
 					color="#ffffff22"
 					lineColor="#ffffff"
 					repelRadius={180}
@@ -86,16 +86,16 @@ function PageHero() {
 					linkDistance={90}
 					svgLinkDistance={30}
 					svgPath={WSM_LOGO_PATH}
-					svgScale={5}
+					svgScale={3.2}
 					svgOffsetX={-200}
-					svgOffsetY={60}
-					svgPoints={300}
+					svgOffsetY={45}
+					svgPoints={220}
 					attractStrength={0.0005}
 					svgFit="none"
 					svgAlign="right"
 				/>
 			</div>
-			<div className="py-20 lg:py-28 relative z-10">
+			<div className="pt-28 pb-12 lg:pt-36 lg:pb-16 relative z-10">
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="max-w-3xl">
 						<p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">

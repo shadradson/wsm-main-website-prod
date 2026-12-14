@@ -28,6 +28,7 @@ export default function FractionalCtoServices() {
 				title2="CTO"
 				subtitle="Long-term strategic technology partnership: We discover your opportunities for growth, plan the path forward, execute the plan, and report on results across your business."
 				tag="GROW"
+				compact
 			/>
 			<WhatWeDoSection />
 			<Responsiblilities />

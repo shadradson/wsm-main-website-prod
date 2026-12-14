@@ -250,7 +250,7 @@ export default function Expertise() {
 
 function PageHero() {
 	return (
-		<section id="expertise-hero" className="bg-gradient-to-br from-[#000] to-wsm-cliff min-h-[55vh] relative overflow-hidden">
+		<section id="expertise-hero" className="bg-gradient-to-br from-[#000] to-wsm-cliff relative overflow-hidden">
 			<div className="hidden md:block">
 				<Hexagons
 					len={40}
@@ -277,7 +277,7 @@ function PageHero() {
 				/>
 
 			</div>
-			<div className="py-20 lg:py-28 relative z-10 pointer-events-none">
+			<div className="pt-28 pb-12 lg:pt-36 lg:pb-16 relative z-10 pointer-events-none">
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
 					<div className="absolute top-4 -left-19 text-wsm-mountain px-3 py-1" style={{ fontFamily: "Gabato, sans-serif", fontWeight: 900, fontSize: "1rem", writingMode: "vertical-rl", transform: "rotate(180deg)", letterSpacing: "0.2em" }}>EXPERTISE</div>
 					<div className="max-w-3xl">

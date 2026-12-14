@@ -23,10 +23,10 @@ export default function SystemIntegrationServices() {
 
 function PageHero() {
 	return (
-		<section id="sis-hero" className="bg-gradient-to-tl from-summit-dark to-wsm-cliff min-h-[50vh] relative overflow-hidden">
+		<section id="sis-hero" className="bg-gradient-to-tl from-summit-dark to-wsm-cliff relative overflow-hidden">
 			<div className="hidden md:block">
 				<ParticleDots
-					particleCount={600}
+					particleCount={380}
 					color="#ffffff33"
 					lineColor="#ffffff44"
 					repelRadius={180}
@@ -43,7 +43,7 @@ function PageHero() {
 					svgAlign="right"
 				/>
 			</div>
-			<div className="py-20 lg:py-28 relative z-10">
+			<div className="pt-28 pb-12 lg:pt-36 lg:pb-16 relative z-10">
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="max-w-3xl">
 						<p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">

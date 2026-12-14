@@ -12,9 +12,11 @@ interface SimpleHeroSectionProps {
     tag?: string;
     theme?: "light" | "dark" | "blue";
     decoration?: string;
+    // Shorter hero: no minimum height and less space below the text. Default is the full height.
+    compact?: boolean;
 }
 
-export default function SimpleHeroSection({  title1, title2, tag, subtitle, theme = "dark", decoration = "none" }: SimpleHeroSectionProps) {
+export default function SimpleHeroSection({  title1, title2, tag, subtitle, theme = "dark", decoration = "none", compact = false }: SimpleHeroSectionProps) {
     const sectionRef = useRef<HTMLElement>(null);
 
     const TagText = tag ? <Tag text={tag} theme={theme} /> : null;
@@ -35,7 +37,7 @@ export default function SimpleHeroSection({  title1, title2, tag, subtitle, them
 
 
    return (
-        <section id="expertise-hero" className="bg-gradient-to-br from-[#000] to-wsm-cliff min-h-[55vh] relative overflow-hidden">
+        <section id="expertise-hero" className={`bg-gradient-to-br from-[#000] to-wsm-cliff ${compact ? "" : "min-h-[55vh]"} relative overflow-hidden`}>
             <div className="hidden md:block">
                 <Hexagons
                     len={40}
@@ -62,7 +64,7 @@ export default function SimpleHeroSection({  title1, title2, tag, subtitle, them
                 />
    
             </div>
-            <div className="py-20 lg:py-28 relative z-10 pointer-events-none">
+            <div className={`${compact ? "pt-28 pb-12 lg:pt-36 lg:pb-16" : "py-20 lg:py-28"} relative z-10 pointer-events-none`}>
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
                     {TagText}
                     <div className="max-w-3xl">
