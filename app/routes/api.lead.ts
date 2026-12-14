@@ -29,6 +29,8 @@ function sanitize(value: unknown, field: string): string {
 		.slice(0, MAX_LEN[field] ?? 255);
 }
 
+const SERVICE_CHOICES = ["Salesforce Consulting", "AI Consulting", "System Integration", "Fractional CTO", "Other"];
+
 export async function action({ request, context }: Route.ActionArgs) {
 	if (request.method !== "POST") {
 		return Response.json({ error: "Method not allowed" }, { status: 405 });
@@ -119,8 +121,9 @@ export async function action({ request, context }: Route.ActionArgs) {
 			leadData.RecordTypeId = recordTypeId;
 		}
 
-		if (service) {
-			leadData.Website_Service_Interest__c = service;
+		// The service choice goes at the top of the Description. No custom Lead field is needed.
+		if (service && SERVICE_CHOICES.includes(service)) {
+			leadData.Description = `Service of interest: ${service}` + (message ? `\n\n${message}` : "");
 		}
 
 		const res = await fetch(
