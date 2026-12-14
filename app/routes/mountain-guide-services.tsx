@@ -1,12 +1,11 @@
 import type { Route } from "./+types/mountain-guide-services";
-import { Link } from "react-router";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
 
-const TITLE = "Salesforce Implementation | Fractional Salesforce | We Summit Mountains";
+const TITLE = "Salesforce Consulting | We Summit Mountains";
 const DESCRIPTION =
-	"Salesforce Implementation Services — expert Salesforce consulting on a flexible monthly engagement designed to keep your org growing.";
+	"Salesforce Consulting: expert guidance on a flexible engagement designed to keep your org growing.";
 
 export function meta({}: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/mountain-guide-services" });
@@ -51,11 +50,11 @@ function PageHero() {
 							Service
 						</p>
 						<h1 className="text-4xl sm:text-5xl font-bold text-white leading-tight mb-6">
-							Mountain Guide{" "}
-							<span className="text-brand-sky">Services</span>
+							Salesforce{" "}
+							<span className="text-brand-sky">Consulting</span>
 						</h1>
 						<p className="text-lg text-gray-300 leading-relaxed">
-							Monthly fractional Salesforce implementation — an experienced guide in your corner every month,
+							Fractional Salesforce consulting: an experienced guide in your corner,
 							moving your org forward without the cost of a full-time hire.
 						</p>
 					</div>
@@ -74,37 +73,39 @@ function WhatWeDoSection() {
 						<div className="lg:w-1/2">
 							<p className="text-brand-sky font-medium text-sm uppercase tracking-widest mb-4">What We Do</p>
 							<h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">
-								Expert Salesforce Guidance, Every Month
+								Expert Salesforce Guidance
 							</h2>
 							<p className="text-gray-600 leading-relaxed mb-4">
 								Not every company needs a full Salesforce implementation team. But every Salesforce org
-								needs consistent, expert attention to keep growing and stay healthy. Mountain Guide Services
-								gives you a fractional Salesforce consultant who acts as an extension of your team —
-								planning, building, and iterating every month.
+								needs consistent, expert attention to keep growing and stay healthy. We
+								give you a fractional Salesforce consultant who acts as an extension of your team —
+								planning, building, and iterating.
 							</p>
 							<p className="text-gray-600 leading-relaxed mb-8">
 								We prioritize based on your roadmap, handle the technical work, and keep you moving
 								forward — no project scope games, no long-term lock-in.
 							</p>
-							<Link
-								to="/contact"
-								aria-label="Contact us about Salesforce mountain guide services"
+							<a
+								href="https://my.mountaintop.cloud/book/jason-booher/we-summit-mountains-30-minute-intro-call?s=CXN5nD"
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label="Contact us about Salesforce consulting"
 								className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 							>
 								FIND YOUR GUIDE
-							</Link>
+							</a>
 						</div>
 						<div className="lg:w-1/2 flex flex-col gap-6">
 							{[
 								{
 									num: "01",
-									title: "Monthly Engagement",
-									desc: "Consistent monthly hours dedicated to your org — not a one-time project that disappears after go-live.",
+									title: "Ongoing Engagement",
+									desc: "Consistent attention dedicated to your org, not a one-time project that disappears after go-live.",
 								},
 								{
 									num: "02",
 									title: "Flexible Scope",
-									desc: "Work prioritized by you each month. Adjust focus as your business needs change.",
+									desc: "Work prioritized by you. Adjust focus as your business needs change.",
 								},
 								{
 									num: "03",
