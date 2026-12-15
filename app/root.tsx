@@ -78,17 +78,50 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 		stack = error.stack;
 	}
 
+	const notFound = isRouteErrorResponse(error) && error.status === 404;
+	const links = [
+		{ href: "/expertise", label: "What We Do" },
+		{ href: "/case-studies", label: "Case Studies" },
+		{ href: "/our-clients", label: "Our Clients" },
+		{ href: "/resources", label: "Resources" },
+	];
+
+	// Plain anchors, not router links: this boundary also shows when the router itself failed.
 	return (
-		<main className="min-h-screen flex items-center justify-center bg-white p-4">
-			<div className="text-center max-w-lg">
-				<h1 className="text-4xl font-bold text-gray-900 mb-4">{message}</h1>
-				<p className="text-lg text-gray-700 mb-6">{details}</p>
-				{stack && (
-					<pre className="w-full p-4 overflow-x-auto bg-gray-100 text-gray-800 text-sm rounded">
-						<code>{stack}</code>
-					</pre>
-				)}
-			</div>
+		<main
+			className="min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center font-[Montserrat]"
+			style={{ background: "linear-gradient(160deg, #05070b 0%, #101622 55%, #0a3a4d 100%)" }}
+		>
+			<a href="/" aria-label="We Summit Mountains home" className="mb-12">
+				<img src="/images/WSM_LOGO_V2_Norm_TXT_Wht.svg" alt="We Summit Mountains" className="h-14 lg:h-16" />
+			</a>
+			<p className="text-wsm-mountain text-sm font-bold tracking-[0.2em] uppercase mb-4">
+				{notFound ? "Error 404" : "Error"}
+			</p>
+			<h1 className="text-white text-4xl lg:text-5xl font-bold mb-4">
+				{notFound ? "This trail ends here." : message}
+			</h1>
+			<p className="text-gray-300 text-lg max-w-xl mb-10">
+				{notFound ? "The page you asked for is not on our site. It may have moved." : details}
+			</p>
+			<a
+				href="/"
+				className="inline-block rounded-full bg-wsm-mountain px-8 py-3 text-sm font-bold uppercase tracking-wider text-wsm-dark transition-colors hover:bg-wsm-glacier"
+			>
+				Back to Home
+			</a>
+			<nav aria-label="Main pages" className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3">
+				{links.map((link) => (
+					<a key={link.href} href={link.href} className="text-gray-300 font-semibold transition-colors hover:text-wsm-mountain">
+						{link.label}
+					</a>
+				))}
+			</nav>
+			{stack && (
+				<pre className="mt-10 w-full max-w-3xl p-4 overflow-x-auto bg-black/40 text-gray-200 text-left text-sm rounded">
+					<code>{stack}</code>
+				</pre>
+			)}
 		</main>
 	);
 }
