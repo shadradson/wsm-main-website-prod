@@ -135,7 +135,6 @@ export default function OurTeam() {
 				imageUrl="/images/Salesforce_Partner_cert_shield.svg"
 				imageAlt="Salesforce Partner"
 				imageCaption="A Salesforce partner since 2023"
-				imageShadow="true"
 			/>
 		</>
 	);
