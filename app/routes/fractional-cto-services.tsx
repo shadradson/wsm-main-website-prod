@@ -197,10 +197,10 @@ function CTOProcessOverview() {
 							<SectionHeaderText title1="OUR" title2="PROCESS" theme="dark" vertAlign="top" horzAlign="left" noPad="true" titlemultiline="false" />
 							<div className="py-8">
 								<p className="text-gray-200 leading-relaxed mb-4">
-									Communication is the foundation of a successful partnership. We align with your priorities, and create technology implementation strategies that fit those goals.
+									Our process is a cycle: plan, implement, maintain. We define success with you, run deep discovery, and set priorities before we build.
 								</p>
 								<p className="text-gray-200 leading-relaxed mb-4">
-									We will work with your teams to make sure our implementations meet the prioritized needs of everyone in the structure. And we'll report back on the efficacy of those strategies.
+									We build, deploy, and iterate. Then we report on KPIs, maintain what we built, and use your feedback to plan the next mountain.
 								</p>
 
 							</div>
