@@ -240,7 +240,7 @@ function ContactContent() {
 								<button
 									type="submit"
 									disabled={formState === "submitting"}
-									className="w-full sm:w-auto px-8 py-4 bg-brand-blue text-white font-semibold hover:bg-brand-blue-light transition-all hover:shadow-lg hover:shadow-brand-blue/25 disabled:opacity-50 disabled:cursor-not-allowed"
+									className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand-sky text-summit-dark font-semibold hover:bg-brand-sky/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
 								>
 									{formState === "submitting" ? "Sending..." : "Send Message"}
 								</button>
@@ -351,7 +351,7 @@ function ContactContent() {
 										target="_blank"
 										rel="noopener noreferrer"
 										aria-label="Book a free 30-minute consultation call"
-										className="inline-flex items-center px-5 py-2.5 bg-brand-teal text-white text-sm font-semibold hover:bg-brand-teal/90 transition-colors"
+										className="inline-flex items-center px-6 py-3 font-semibold transition-colors bg-brand-sky text-summit-dark hover:bg-brand-sky/80 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-sky focus-visible:ring-offset-2"
 									>
 										Book a Call
 									</a>
