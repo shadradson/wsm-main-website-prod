@@ -1,10 +1,12 @@
 import type { Route } from "./+types/our-team";
+import { Fragment } from "react";
 import { Link, useLoaderData } from "react-router";
 import { buildMeta, SITE_URL } from "~/lib/seo";
 import { PUBLISHED, LINKED_ARTICLE, HIDDEN_ARTICLE } from "~/lib/linkedArticles";
 import Transition from "~/components/Transition";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import SimplePillSection from "~/components/SimplePillSection";
+import TeamCampfire from "~/components/TeamCampfire";
 import { CERTIFICATIONS } from "~/lib/certifications";
 
 interface TeamMember {
@@ -322,7 +324,7 @@ function TeamGrid() {
 							{/*<div className="absolute top-0 -left-10 w-10 h-[100%] border-2 border-2 border-solid border-[#ffffff22] bg-[image:repeating-linear-gradient(315deg,_#ffffff44,_#ffffff44_1px,_transparent_0,_transparent_50%)] bg-[size:10px_10px] bg-fixed [--pattern-fg:var(--color-black)]/15"></div>*/}
 							<SectionHeaderText title1="THE HUMANS WHO" title2="SUMMIT MOUNTAINS" theme="dark" titlemultiline="true" />
 							<div className="flex flex-wrap justify-center gap-8">
-								{team.map((member: TeamMember) => {
+								{team.map((member: TeamMember, index: number) => {
 									const initials = `${(member.first_name?.[0] ?? "")}${(member.last_name?.[0] ?? "")}`;
 									const Wrapper = member.bio_article_id
 										? ({ children }: { children: React.ReactNode }) => (
@@ -336,7 +338,8 @@ function TeamGrid() {
 											</div>
 										);
 									return (
-										<Wrapper key={member.sf_id}>
+										<Fragment key={member.sf_id}>
+										<Wrapper>
 											<div className={`h-full rounded-[2rem] border-x-0 sm:border-x-4 border-y-4 border-solid border-[#6DE4F600] ${member.bio_article_id ? "hover:border-[#6DE4F6ff] transition-all cursor-pointer" : ""} no-underline text-inherit p-4`}>
 												<div className="flex flex-col h-full relative z-10">
 													{/* Top row: photo left, name/title right */}
@@ -373,6 +376,9 @@ function TeamGrid() {
 												</div>
 											</div>
 										</Wrapper>
+										{/* The campfire comes after the fourth person: on a wide screen it fills the middle and the right of the second row. */}
+										{index === 3 && <TeamCampfire />}
+										</Fragment>
 									);
 								})}
 							</div>
