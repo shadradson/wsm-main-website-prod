@@ -103,7 +103,7 @@ function ContactContent() {
 	}
 
 	return (
-		<section id="contact-content">
+		<section id="contact-content" className="bg-white">
 			<div className="py-20 lg:py-28">
 				<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 					<div className="flex flex-col lg:flex-row gap-16">
@@ -141,7 +141,7 @@ function ContactContent() {
 											type="text"
 											id="firstName"
 											name="firstName"
-											className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
+											className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
 											placeholder="Your first name"
 										/>
 									</div>
@@ -156,7 +156,7 @@ function ContactContent() {
 											type="text"
 											id="lastName"
 											name="lastName"
-											className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
+											className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
 											placeholder="Your last name"
 										/>
 									</div>
@@ -173,7 +173,7 @@ function ContactContent() {
 										type="email"
 										id="email"
 										name="email"
-										className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
+										className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
 										placeholder="you@company.com"
 									/>
 								</div>
@@ -189,7 +189,7 @@ function ContactContent() {
 										type="text"
 										id="company"
 										name="company"
-										className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
+										className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
 										placeholder="Your company name"
 									/>
 								</div>
@@ -204,7 +204,7 @@ function ContactContent() {
 									<select
 										id="service"
 										name="service"
-										className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all bg-white"
+										className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all"
 									>
 										<option value="">Select a service</option>
 										<option value="Salesforce Consulting">Salesforce Consulting</option>
@@ -226,7 +226,7 @@ function ContactContent() {
 										id="message"
 										name="message"
 										rows={5}
-										className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all resize-none"
+										className="w-full px-4 py-3 bg-white text-gray-900 border-2 border-gray-400 rounded-xl focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition-all resize-none"
 										placeholder="Tell us about your project or challenge..."
 									/>
 								</div>
