@@ -13,7 +13,11 @@
 
 - Jason Booher — Company Owner
 - Jonathan Davis — Managing Partner
+- Josh Byrd — Solutions Consultant
 - Ashley Blue — Solutions Consultant
+- Schuyler Ostrander — Solutions Consultant
+- Scott Henson — Solutions Consultant
+- Matthew Dorough — Solutions Consultant
 
 All team members are Salesforce Certified and US-based.
 
