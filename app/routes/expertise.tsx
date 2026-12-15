@@ -90,7 +90,7 @@ export default function Expertise() {
 						subtitle: "We design, build, and optimize Salesforce solutions that align perfectly with your business processes. Whether you're starting fresh or optimizing an existing org, our certified consultants deliver systems that drive adoption and results.",
 						haslink: true,
 						buttontext: "FULL SEND SALESFORCE",
-						linkUrl: "/mountain-guide-services",
+						linkUrl: "/salesforce-consulting",
 						tag: "SALESFORCE EXPERTS",
 						infotype: "tags",
 						infotext: "Agentforce Integration,Sales Cloud & Service Cloud,Experience Cloud & Communities,Business Process Implementation,Mulesoft,API Automation,User Training & Adoption,Continuous Growth"
@@ -302,7 +302,7 @@ function ServicesOverview() {
 		{
 			title: "Salesforce Consulting",
 			description: "Scalable Salesforce solutions tailored to your business.",
-			href: "/mountain-guide-services",
+			href: "/salesforce-consulting",
 			alt_text: "Learn about our Salesforce consulting successes",
 			icon: (
 				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">

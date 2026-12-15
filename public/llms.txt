@@ -41,7 +41,7 @@ All team members are Salesforce Certified and US-based.
 - About Us: https://www.wesummitmountains.com/about-us
 - Expertise: https://www.wesummitmountains.com/expertise
 - AI Consulting: https://www.wesummitmountains.com/ai-consulting
-- Salesforce Consulting: https://www.wesummitmountains.com/mountain-guide-services
+- Salesforce Consulting: https://www.wesummitmountains.com/salesforce-consulting
 - System Integration: https://www.wesummitmountains.com/system-integration-services
 - Fractional CTO Services: https://www.wesummitmountains.com/fractional-cto-services
 - Case Studies: https://www.wesummitmountains.com/case-studies

@@ -368,7 +368,7 @@ function ServicesOverview() {
 		{
 			title: "Salesforce Consulting",
 			description: "Scalable Salesforce solutions tailored to your business.",
-			href: "/mountain-guide-services",
+			href: "/salesforce-consulting",
 			alt_text: "Learn about our Salesforce consulting successes",
 			icon: (
 				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">

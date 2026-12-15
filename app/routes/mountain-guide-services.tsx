@@ -10,7 +10,7 @@ const DESCRIPTION =
 	"Salesforce Consulting: expert guidance on a flexible engagement designed to keep your org growing.";
 
 export function meta({}: Route.MetaArgs) {
-	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/mountain-guide-services" });
+	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/salesforce-consulting" });
 }
 
 export default function MountainGuideServices() {

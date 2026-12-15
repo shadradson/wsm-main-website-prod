@@ -40,7 +40,7 @@ function Header() {
 		/*{ to: "/", label: "Home" },*/
 		{
 			to: "/expertise", label: "What We Do", overview: "All Services", children: [
-				{ to: "/mountain-guide-services", label: "Salesforce Consulting" },
+				{ to: "/salesforce-consulting", label: "Salesforce Consulting" },
 				{ to: "/ai-consulting", label: "AI Consulting" },
 				{ to: "/system-integration-services", label: "System Integration" },
 				{ to: "/fractional-cto-services", label: "Fractional CTO Services" },
@@ -411,7 +411,7 @@ function Footer() {
 
 				{/* Col 3: Links */}
 				<div className="flex flex-col gap-2 text-sm sm:text-right">
-					<Link to="/mountain-guide-services" aria-label="View Salesforce Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Consulting</Link>
+					<Link to="/salesforce-consulting" aria-label="View Salesforce Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Consulting</Link>
 					<Link to="/ai-consulting" aria-label="View AI Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">AI Consulting</Link>
 					<Link to="/system-integration-services" aria-label="View System Integration service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">System Integration</Link>
 					<Link to="/fractional-cto-services" aria-label="View Fractional CTO Services" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Fractional CTO Services</Link>

@@ -8,7 +8,7 @@ const staticPages = [
 	{ path: "/about-us", priority: "0.8", changefreq: "monthly" },
 	{ path: "/expertise", priority: "0.9", changefreq: "monthly" },
 	{ path: "/ai-consulting", priority: "0.9", changefreq: "monthly" },
-	{ path: "/mountain-guide-services", priority: "0.8", changefreq: "monthly" },
+	{ path: "/salesforce-consulting", priority: "0.8", changefreq: "monthly" },
 	{ path: "/system-integration-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/fractional-cto-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/our-clients", priority: "0.8", changefreq: "weekly" },
