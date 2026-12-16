@@ -8,16 +8,15 @@
 export const PUBLISHED = "admin_approval = 1 AND publish_status = 'Published'";
 
 // Articles a route links by Id.
-export const LINKED_ARTICLE_IDS = [
-	"a05TP00000D7oGjYAJ", // CTO Services Process, linked from /fractional-cto-services
-];
+// Empty for now. Add an Id here when a route links to an article that is not a case study or a series.
+export const LINKED_ARTICLE_IDS: string[] = [];
 
 // SQL condition on the articles table (no alias). Use together with PUBLISHED.
 export const LINKED_ARTICLE = `(
 	(article_category = 'Case Study' AND service IS NOT NULL)
 	OR sf_id IN (SELECT parent_article_id FROM articles WHERE parent_article_id IS NOT NULL AND ${PUBLISHED})
 	OR parent_article_id IN (SELECT sf_id FROM articles WHERE ${PUBLISHED})
-	OR sf_id IN (${LINKED_ARTICLE_IDS.map((id) => `'${id}'`).join(", ")})
+	${LINKED_ARTICLE_IDS.length ? `OR sf_id IN (${LINKED_ARTICLE_IDS.map((id) => `'${id}'`).join(", ")})` : ""}
 )`;
 
 // Hidden articles: the page opens for someone who has the address, but no page on the site links to it,

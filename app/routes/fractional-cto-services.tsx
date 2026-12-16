@@ -208,13 +208,6 @@ function CTOProcessOverview() {
 						<div className="flex justify-center object-contain">
 							<ProcessDiagram />
 						</div>
-						<Link
-							to="/article/a05TP00000D7oGjYAJ"
-							aria-label="Read article about our CTO process"
-							className="self-center inline-flex items-center px-6 py-3 bg-brand-sky text-summit-dark font-semibold hover:bg-brand-sky/80 transition-colors"
-						>
-							OUR PROCESS IN DETAIL
-						</Link>
 					</div>
 				</div>
 			</div>
