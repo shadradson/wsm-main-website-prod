@@ -41,7 +41,8 @@ const REST_MS = 2600; // the quiet time between two conversations
 
 type Bubble = { text: string; head: number };
 
-export default function TeamCampfire() {
+// show "phone": only below 768 px, full width. show "wide": only from 768 px, two thirds of the row.
+export default function TeamCampfire({ show }: { show: "phone" | "wide" }) {
 	const [bubble, setBubble] = useState<Bubble | null>(null);
 	const [visible, setVisible] = useState(false);
 
@@ -96,7 +97,7 @@ export default function TeamCampfire() {
 	const head = bubble ? HEADS[bubble.head] : null;
 
 	return (
-		<div className="order-first md:order-none w-full md:w-[calc(66%-1rem)] min-w-[340px] flex items-center justify-center">
+		<div className={`${show === "phone" ? "flex md:hidden w-full" : "hidden md:flex md:w-[calc(66%-1rem)]"} min-w-[340px] items-center justify-center`}>
 			<div className="relative w-full">
 				<img src="/images/team_campfire.svg" alt="The team around a campfire" className="w-full" />
 				{bubble && head && (

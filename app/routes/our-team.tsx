@@ -375,8 +375,10 @@ function TeamGrid() {
 												</div>
 											</div>
 										</Wrapper>
+										{/* On a phone the campfire comes after the second person. */}
+										{index === 1 && <TeamCampfire show="phone" />}
 										{/* The campfire comes after the fourth person: on a wide screen it fills the middle and the right of the second row. */}
-										{index === 3 && <TeamCampfire />}
+										{index === 3 && <TeamCampfire show="wide" />}
 										</Fragment>
 									);
 								})}
