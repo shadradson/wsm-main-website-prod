@@ -1302,6 +1302,13 @@ img.footer_hillside_img {
 	#main-footer .footer_parallax_layer {
 		bottom: 21rem;
 	}
+	/* iPhone Safari leaves a half-pixel strip of the mountain showing at the left edge of the trees and the hillside.
+	   Start both layers one pixel to the left of the screen so the strip is covered. */
+	#main-footer .footer_parallax_layer.footer_trees,
+	#main-footer .footer_parallax_layer.footer_hillside {
+		left: -1px;
+		width: calc(100% + 1px);
+	}
 	/* The footer is taller here, so the scroll animation ends before the page does. Hold its last frame
 	   to the end of the page; without this the mountain jumps back up when the animation ends. */
 	#main-footer .footer_parallax_layer {
