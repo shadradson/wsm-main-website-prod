@@ -92,6 +92,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 			className="min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center font-[Montserrat]"
 			style={{ background: "linear-gradient(160deg, #05070b 0%, #101622 55%, #0a3a4d 100%)" }}
 		>
+			<title>{notFound ? "Page Not Found | We Summit Mountains" : "Error | We Summit Mountains"}</title>
 			<a href="/" aria-label="We Summit Mountains home" className="mb-12">
 				<img src="/images/WSM_LOGO_V2_Norm_TXT_Wht.svg" alt="We Summit Mountains" className="h-14 lg:h-16" />
 			</a>
