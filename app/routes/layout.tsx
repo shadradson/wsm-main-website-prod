@@ -56,6 +56,13 @@ function Header() {
 		{ to: "/resources", label: "Resources" },
 	];
 
+	// When the phone menu opens, the section that holds the current page is open already.
+	const currentSection = navLinks.find((link) => link.children && (link.to === location.pathname || link.children.some((child) => child.to === location.pathname)))?.to ?? null;
+	function toggleMobileMenu() {
+		if (!mobileOpen) setOpenDropdown(currentSection);
+		setMobileOpen(!mobileOpen);
+	}
+
 	function handleGetClimbing() {
 		setMobileOpen(false);
 		const el = document.getElementById("home-cta-card");
@@ -74,7 +81,7 @@ function Header() {
 				<div className="fixed top-0 right-0 z-[60]">
 					<button
 						className="text-white bg-black p-3 m-2"
-						onClick={() => { setNavVisible(true); setMobileOpen(!mobileOpen); }}
+						onClick={() => { setNavVisible(true); toggleMobileMenu(); }}
 						aria-label="Toggle menu"
 					>
 						{mobileOpen ? (
@@ -262,7 +269,7 @@ function Header() {
 						<button
 							id="mobile-menu-toggle"
 							className="lg:hidden text-white p-2 absolute right-0"
-							onClick={() => setMobileOpen(!mobileOpen)}
+							onClick={toggleMobileMenu}
 							aria-label="Toggle menu"
 						>
 							{mobileOpen ? (
