@@ -111,7 +111,7 @@ function WhatWeDoSection() {
 									target="_blank"
 									rel="noopener noreferrer"
 									aria-label="Schedule a call about fractional CTO services"
-									className="inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
+									className="flex w-fit mx-auto sm:mx-0 sm:inline-flex items-center px-6 py-3 bg-summit-dark text-white font-semibold hover:bg-wsm-mountain transition-colors"
 								>
 									LET US GUIDE THE PATH
 								</a></div>
