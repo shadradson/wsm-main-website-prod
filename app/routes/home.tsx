@@ -498,7 +498,7 @@ function WhyWorkWithUs({ csatScore, customerCount }: { csatScore: string | null;
 		},
 		{
 			title: "US-Based Team",
-			description: "Every consultant is in the United States. We do not outsource your work.",
+			description: "Every consultant lives in the United States. We do not outsource your work.",
 			icon: (
 				<svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
 					<path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
