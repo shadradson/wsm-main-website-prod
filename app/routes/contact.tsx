@@ -302,7 +302,7 @@ function ContactContent() {
 													Online
 												</p>
 												<a
-													href="https://www.linkedin.com/company/we-summit-mountains"
+													href="https://www.linkedin.com/company/wesummitmountains"
 													target="_blank"
 													rel="noreferrer"
 													className="text-brand-blue text-sm hover:underline"

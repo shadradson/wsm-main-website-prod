@@ -96,7 +96,7 @@ const localBusinessSchema = {
 		addressCountry: "US",
 	},
 	areaServed: { "@type": "Country", name: "United States" },
-	sameAs: ["https://www.linkedin.com/company/we-summit-mountains"],
+	sameAs: ["https://www.linkedin.com/company/wesummitmountains"],
 	hasOfferCatalog: {
 		"@type": "OfferCatalog",
 		name: "Consulting Services",

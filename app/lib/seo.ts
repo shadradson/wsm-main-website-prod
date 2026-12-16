@@ -68,7 +68,7 @@ export const organizationSchema = {
 		addressCountry: "US",
 	},
 	areaServed: "US",
-	sameAs: ["https://www.linkedin.com/company/we-summit-mountains"],
+	sameAs: ["https://www.linkedin.com/company/wesummitmountains"],
 	contactPoint: {
 		"@type": "ContactPoint",
 		contactType: "customer service",
