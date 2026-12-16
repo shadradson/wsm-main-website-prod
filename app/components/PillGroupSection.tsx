@@ -44,7 +44,7 @@ export default function PillGroupSection({ groups, lastPills = [], title1, title
                 <div className="py-20 lg:py-28">
                     <div className="max-w-7xl mx-auto py-8 relative">
                         <div className="flex flex-row flex-wrap">
-                            <div className="flex-1 max-w-[70%]">
+                            <div className="flex-1 sm:max-w-[70%]">
                                 <SectionHeaderText
                                     title1={title1}
                                     title2={title2}
