@@ -26,7 +26,6 @@ All team members are Salesforce Certified and US-based.
 - Founded: 2023
 - Location: Dallas, Texas, USA
 - Specialization: Salesforce ecosystem, AI implementation, cloud CRM
-- Combined team experience: 25+ years in Salesforce
 - 100% US-based team
 
 ## Contact

@@ -28,7 +28,7 @@ interface TeamMember {
 
 const TITLE = "About Us | We Summit Mountains | Dallas Salesforce & AI Consultants";
 const DESCRIPTION =
-	"Meet the We Summit Mountains team — certified Salesforce professionals with 25+ years of combined experience. A Dallas-based consulting firm specializing in Salesforce, AI, and custom software.";
+	"Meet the We Summit Mountains team — certified Salesforce professionals at a Dallas-based consulting firm specializing in Salesforce, AI, and custom software.";
 
 const aboutPageSchema = {
 	"@context": "https://schema.org",

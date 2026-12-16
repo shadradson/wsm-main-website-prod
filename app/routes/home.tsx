@@ -135,7 +135,7 @@ const homeFaqSchema = {
 			name: "How experienced is the We Summit Mountains team?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "Our team includes certified Salesforce professionals with 25+ years of combined experience in the Salesforce ecosystem. Every developer is Salesforce Certified, and our Solution Architects have deep expertise in enterprise implementations.",
+				text: "Every developer on our team is Salesforce Certified, and our Solution Architects have deep expertise in enterprise implementations.",
 			},
 		},
 		{
@@ -143,7 +143,7 @@ const homeFaqSchema = {
 			name: "When was We Summit Mountains founded?",
 			acceptedAnswer: {
 				"@type": "Answer",
-				text: "We Summit Mountains was founded in 2023. Our team has been working in the Salesforce ecosystem for over 14 combined years and serves companies across the United States.",
+				text: "We Summit Mountains was founded in 2023 and serves companies across the United States.",
 			},
 		},
 	],
@@ -237,7 +237,7 @@ export default function Home() {
 						linkUrl: "/about-us#team-certifications",
 						tag: "02 - CERT",
 						infotype: "text",
-						infotext: "Each of our developers is Salesforce Certified, with different specialties. Our 2 Solution Architects have been in the Salesforce ecosystem for over 14 years combined. We have seen many problems, and overcome them all to get here. Our entire team is United States based, and always will be. We know Salesforce, Agentic AI tools, and Cloud Solutions like the back of our hand."
+						infotext: "Each of our developers is Salesforce Certified, with different specialties. We have seen many problems, and overcome them all to get here. Our entire team is United States based, and always will be. We know Salesforce, Agentic AI tools, and Cloud Solutions like the back of our hand."
 					},
 					{
 						title1: "WE ARE",
