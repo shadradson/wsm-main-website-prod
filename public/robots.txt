@@ -2,8 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /api/debug
-Disallow: /api/debug-article-image
 # Block trail-param URL multiplication on article pages
 Disallow: /*?trail=
 Disallow: /*&trail=
