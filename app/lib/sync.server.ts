@@ -448,6 +448,56 @@ async function syncCustomerCount(
 	}
 }
 
+// Fills the two card order columns for the Our Clients page (migration 0012):
+// client_is_current = the article's Account has Client_Status__c 'Active Client';
+// project_end_date = latest end date of the Account's completed projects, null while a project is open.
+// These values change with the Account and its projects, not with the article, so every run sets them.
+// A failure here is logged and never fails the sync.
+async function syncClientOrder(
+	env: SyncEnv,
+	token: Awaited<ReturnType<typeof getAccessToken>>,
+): Promise<void> {
+	try {
+		const articles = await soqlQuery<{
+			Id: string;
+			Client_Account__c: string;
+			Client_Account__r: { Client_Status__c: string | null } | null;
+		}>(
+			token,
+			"SELECT Id, Client_Account__c, Client_Account__r.Client_Status__c FROM Article__c WHERE Client_Account__c != null AND Publish_Status__c = 'Published' AND Admin_Approval__c = true",
+		);
+		if (articles.length === 0) return;
+		const projects = await soqlQuery<{
+			Account__c: string;
+			Status__c: string | null;
+			Actual_End_Date__c: string | null;
+			Estimated_End_Date__c: string | null;
+			Latest_Milestone_End_Date__c: string | null;
+		}>(
+			token,
+			"SELECT Account__c, Status__c, Actual_End_Date__c, Estimated_End_Date__c, Latest_Milestone_End_Date__c FROM Project__c WHERE Account__c != null AND Status__c != 'Canceled'",
+		);
+		const update = env.DB.prepare(
+			"UPDATE articles SET client_is_current = ?, project_end_date = ? WHERE sf_id = ?",
+		);
+		const statements = articles.map((a) => {
+			const own = projects.filter((p) => p.Account__c === a.Client_Account__c);
+			const open = own.some((p) => ["In Progress", "Upcoming", "On Hold"].includes(p.Status__c ?? ""));
+			const ends = own
+				.filter((p) => p.Status__c === "Completed")
+				.map((p) => p.Actual_End_Date__c || p.Estimated_End_Date__c || p.Latest_Milestone_End_Date__c)
+				.filter((d): d is string => !!d)
+				.sort();
+			const endDate = open || ends.length === 0 ? null : ends[ends.length - 1];
+			const isCurrent = a.Client_Account__r?.Client_Status__c === "Active Client" ? 1 : 0;
+			return update.bind(isCurrent, endDate, a.Id);
+		});
+		await env.DB.batch(statements);
+	} catch (error) {
+		console.error("Client order sync failed:", error);
+	}
+}
+
 // ── Main sync function ──────────────────────────────────────────────
 
 // Buffer applied to the delta start time to ensure no updates are missed if
@@ -587,6 +637,7 @@ export async function runSync(
 		}
 
 		await syncCustomerCount(env, token);
+		await syncClientOrder(env, token);
 
 		// Update sync log
 		if (logId) {
