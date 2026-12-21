@@ -42,19 +42,27 @@ export async function soqlQuery<T = Record<string, unknown>>(
 	token: SalesforceTokenResponse,
 	query: string,
 ): Promise<T[]> {
-	const url = `${token.instance_url}/services/data/v62.0/query?q=${encodeURIComponent(query)}`;
+	// Salesforce returns a large result in batches (200 rows when the query reads long text fields).
+	// Read every batch: a full sync deletes each local row that this function did not return.
+	let url: string | null = `${token.instance_url}/services/data/v62.0/query?q=${encodeURIComponent(query)}`;
+	const records: T[] = [];
 
-	const res = await fetch(url, {
-		headers: { Authorization: `Bearer ${token.access_token}` },
-	});
+	while (url) {
+		const res: Response = await fetch(url, {
+			headers: { Authorization: `Bearer ${token.access_token}` },
+		});
 
-	if (!res.ok) {
-		const text = await res.text();
-		throw new Error(`SOQL query failed (${res.status}): ${text}`);
+		if (!res.ok) {
+			const text = await res.text();
+			throw new Error(`SOQL query failed (${res.status}): ${text}`);
+		}
+
+		const data = (await res.json()) as { records: T[]; totalSize: number; done?: boolean; nextRecordsUrl?: string };
+		records.push(...data.records);
+		url = data.done === false && data.nextRecordsUrl ? `${token.instance_url}${data.nextRecordsUrl}` : null;
 	}
 
-	const data = (await res.json()) as { records: T[]; totalSize: number };
-	return data.records;
+	return records;
 }
 
 // Salesforce expects ISO 8601 datetimes with millisecond precision for the
