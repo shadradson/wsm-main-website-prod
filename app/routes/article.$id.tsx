@@ -45,6 +45,12 @@ interface Article {
 	vertical_product: string | null;
 	service: string | null;
 	industry: string | null;
+	result_1_value: string | null;
+	result_1_label: string | null;
+	result_2_value: string | null;
+	result_2_label: string | null;
+	result_3_value: string | null;
+	result_3_label: string | null;
 	body_type: string | null;
 	admin_approval: number;
 	parent_article_id: string | null;
@@ -141,7 +147,8 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
 		`SELECT sf_id, name, subtitle, short_description, article_body, html_body,
 			article_category, subcategory, author_first_name, author_last_name, author_title,
 			splash_image_url, splash_image_background, publish_status, article_order,
-			vertical_product, service, industry, body_type, admin_approval, parent_article_id
+			vertical_product, service, industry, body_type, admin_approval, parent_article_id,
+			result_1_value, result_1_label, result_2_value, result_2_label, result_3_value, result_3_label
 		FROM articles
 		WHERE sf_id = ?
 			AND admin_approval = 1
@@ -269,6 +276,12 @@ export default function ArticlePage() {
 
 	const bodyType = article.body_type?.trim() ?? "";
 	const hasHtml = !!article.html_body?.trim();
+	// Result tiles show on case studies only, and only the results that have a value.
+	const caseStudyResults = article.article_category !== "Case Study" ? [] : [
+		{ value: article.result_1_value, label: article.result_1_label },
+		{ value: article.result_2_value, label: article.result_2_label },
+		{ value: article.result_3_value, label: article.result_3_label },
+	].filter((result) => !!result.value);
 	const hasBody = !!article.article_body?.trim();
 
 	// Render Mermaid diagrams after body content is injected
@@ -426,6 +439,18 @@ export default function ArticlePage() {
 								)}
 								{minutes} min read
 							</p>
+
+							{/* Case study result tiles: the same Result fields and text styles as the cards on the Case Studies page. */}
+							{caseStudyResults.length > 0 && (
+								<div id="article-results" className="mt-8 pt-6 border-t border-[#ffffff22] flex flex-col sm:flex-row gap-5 sm:gap-8">
+									{caseStudyResults.map((result) => (
+										<div key={result.value + result.label} className="sm:flex-1">
+											<p className="text-2xl sm:text-3xl font-bold text-brand-sky">{result.value}</p>
+											<p className="text-xs font-semibold uppercase tracking-wider text-gray-400 mt-1">{result.label}</p>
+										</div>
+									))}
+								</div>
+							)}
 						</div>
 
 						{article.splash_image_url && (
