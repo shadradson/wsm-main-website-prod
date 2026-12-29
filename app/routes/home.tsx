@@ -166,20 +166,23 @@ export default function Home() {
 				bgbottom="#fff"
 			/>
 
-			<StatsSection
-				tag="START"
-				theme="dark2"
-				dots="true"
-				singleRow
-				stats={[
-					{ value: "2023", label: "Founded" },
-					{ value: "100%", label: "US Based" },
-					{ value: "500+", label: "Solutions Delivered" },
-					...(customerCount ? [{ value: customerCount, label: "Customers" }] : []),
-					...(csatScore ? [{ value: csatScore, label: "CSAT Score" }] : []),
-					{ value: "30+", label: "Certifications" },
-				]}
-			/>
+			{/* data-nosnippet: keeps Google from joining these numbers and labels into the search result text ("Founded 100% US Based") */}
+			<div data-nosnippet>
+				<StatsSection
+					tag="START"
+					theme="dark2"
+					dots="true"
+					singleRow
+					stats={[
+						{ value: "2023", label: "Founded" },
+						{ value: "100%", label: "US Based" },
+						{ value: "500+", label: "Solutions Delivered" },
+						...(customerCount ? [{ value: customerCount, label: "Customers" }] : []),
+						...(csatScore ? [{ value: csatScore, label: "CSAT Score" }] : []),
+						{ value: "30+", label: "Certifications" },
+					]}
+				/>
+			</div>
 
 			<CsatCardSection
 				surveys={csatSurveys}
