@@ -11,6 +11,7 @@ const staticPages = [
 	{ path: "/salesforce-consulting", priority: "0.8", changefreq: "monthly" },
 	{ path: "/system-integration-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/fractional-cto-services", priority: "0.8", changefreq: "monthly" },
+	{ path: "/mountain-rescue", priority: "0.7", changefreq: "monthly" },
 	{ path: "/our-clients", priority: "0.8", changefreq: "weekly" },
 	{ path: "/case-studies", priority: "0.8", changefreq: "weekly" },
 	{ path: "/resources", priority: "0.7", changefreq: "weekly" },
@@ -20,13 +21,14 @@ const staticPages = [
 
 export async function loader({ context }: Route.LoaderArgs) {
 	const db = context.cloudflare.env.DB;
-	const today = new Date().toISOString().split("T")[0];
 
+	// No lastmod: the site does not store when a page's content last changed, and a wrong date is worse than none.
+	// (synced_at is the time of the last sync, and a full sync resets it on every article.)
 	// Fetch the published articles the site links to
 	const { results: articles } = await db.prepare(
-		`SELECT sf_id, synced_at FROM articles
+		`SELECT sf_id FROM articles
 		WHERE ${PUBLISHED} AND ${LINKED_ARTICLE}`
-	).all<{ sf_id: string; synced_at: string }>();
+	).all<{ sf_id: string }>();
 
 	let xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`;
@@ -35,18 +37,15 @@ export async function loader({ context }: Route.LoaderArgs) {
 		xml += `
   <url>
     <loc>${SITE_URL}${page.path}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${page.changefreq}</changefreq>
     <priority>${page.priority}</priority>
   </url>`;
 	}
 
 	for (const article of articles ?? []) {
-		const lastmod = article.synced_at ? article.synced_at.split("T")[0] : today;
 		xml += `
   <url>
     <loc>${SITE_URL}/article/${article.sf_id}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>`;
