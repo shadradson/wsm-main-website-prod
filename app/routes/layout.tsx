@@ -422,7 +422,6 @@ function Footer() {
 					<Link to="/ai-consulting" aria-label="View AI Consulting service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">AI Consulting</Link>
 					<Link to="/system-integration-services" aria-label="View System Integration service" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">System Integration</Link>
 					<Link to="/fractional-cto-services" aria-label="View Fractional CTO Services" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Fractional CTO Services</Link>
-					<Link to="/mountain-rescue" aria-label="View the Mountain Rescue Salesforce recovery program" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Salesforce Rescue</Link>
 					<Link to="/contact" aria-label="Contact We Summit Mountains" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Contact Us</Link>
 					<Link to="/privacy" aria-label="Read the We Summit Mountains website privacy policy" className="text-gray-400 hover:text-wsm-mountain font-[700] transition-colors">Privacy Policy</Link>
 

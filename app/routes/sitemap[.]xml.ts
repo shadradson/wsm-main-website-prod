@@ -11,7 +11,7 @@ const staticPages = [
 	{ path: "/salesforce-consulting", priority: "0.8", changefreq: "monthly" },
 	{ path: "/system-integration-services", priority: "0.8", changefreq: "monthly" },
 	{ path: "/fractional-cto-services", priority: "0.8", changefreq: "monthly" },
-	{ path: "/mountain-rescue", priority: "0.7", changefreq: "monthly" },
+	// /mountain-rescue is left out on purpose: that page is sent to AEs directly.
 	{ path: "/our-clients", priority: "0.8", changefreq: "weekly" },
 	{ path: "/case-studies", priority: "0.8", changefreq: "weekly" },
 	{ path: "/resources", priority: "0.7", changefreq: "weekly" },
