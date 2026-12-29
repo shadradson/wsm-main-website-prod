@@ -2,10 +2,12 @@ import type { Route } from "./+types/system-integration-services";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "~/lib/structuredData";
+import JsonLd from "~/components/JsonLd";
 
-const TITLE = "System Integration | We Summit Mountains";
+const TITLE = "System Integration in Dallas, TX | We Summit Mountains";
 const DESCRIPTION =
-	"Planning, implementing, and executing integrated solutions — connect your systems, eliminate data silos, and automate workflows across your tech stack.";
+	"We connect Salesforce, ERP, accounting and marketing systems so your data moves without manual work. API development, MuleSoft, Workato, n8n and Zapier.";
 
 export function meta({}: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/system-integration-services" });
@@ -14,6 +16,8 @@ export function meta({}: Route.MetaArgs) {
 export default function SystemIntegrationServices() {
 	return (
 		<>
+			<JsonLd data={serviceSchema({ name: "System Integration", description: DESCRIPTION, path: "/system-integration-services" })} />
+			<JsonLd data={breadcrumbSchema([{ name: "What We Do", path: "/expertise" }, { name: "System Integration", path: "/system-integration-services" }])} />
 			<PageHero />
 			<WhatWeDoSection />
 			<CapabilitiesSection />

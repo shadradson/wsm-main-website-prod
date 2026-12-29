@@ -4,6 +4,8 @@ import ParticleDots from "~/components/ParticleDots";
 import ProcessSection from "~/components/ProcessSection"
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "~/lib/structuredData";
+import JsonLd from "~/components/JsonLd";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import ArticleCardSection from "~/components/ArticleCardSection";
 import type { ArticleRef } from "~/lib/types";
@@ -13,9 +15,9 @@ import SimpleHero from "~/components/SimpleHero";
 import { CollaborateDiagram, ProcessDiagram } from "~/components/CtoDiagrams";
 import Tag from "~/components/Tag";
 
-const TITLE = "Fractional CTO Services | We Summit Mountains";
+const TITLE = "Fractional CTO Services in Dallas, TX | We Summit Mountains";
 const DESCRIPTION =
-	"Long-term strategic technology partnership — we discover your technical constraints, plan for growth, execute, and report on success across your entire business.";
+	"Technology leadership without the full-time hire. We audit your systems, set the roadmap, manage vendors, run the work and report on results.";
 
 export function meta({ }: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/fractional-cto-services" });
@@ -24,6 +26,8 @@ export function meta({ }: Route.MetaArgs) {
 export default function FractionalCtoServices() {
 	return (
 		<>
+			<JsonLd data={serviceSchema({ name: "Fractional CTO Services", description: DESCRIPTION, path: "/fractional-cto-services" })} />
+			<JsonLd data={breadcrumbSchema([{ name: "What We Do", path: "/expertise" }, { name: "Fractional CTO Services", path: "/fractional-cto-services" }])} />
 			<SimpleHero
 				title1="Fractional CTO"
 				title2="Services"

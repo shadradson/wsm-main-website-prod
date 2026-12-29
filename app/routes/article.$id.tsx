@@ -2,6 +2,8 @@ import type { Route } from "./+types/article.$id";
 import { Link, useLoaderData } from "react-router";
 import { useEffect, useState } from "react";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import { articleSchema, breadcrumbSchema } from "~/lib/structuredData";
+import JsonLd from "~/components/JsonLd";
 import ArticleCardSection from "~/components/ArticleCardSection";
 import { isLightBackground } from "~/components/ClientCardLogo";
 import "~/article-v2.css";
@@ -345,6 +347,14 @@ export default function ArticlePage() {
 		return () => clearTimeout(timer);
 	}, [article.sf_id]);
 
+	// Search engine breadcrumb: where the article sits on the site, not the path the visitor took.
+	const articlePath = `/article/${article.sf_id}`;
+	const sectionCrumbs = article.article_category === "Case Study"
+		? [{ name: "Case Studies", path: "/case-studies" }]
+		: series
+			? [{ name: "Resources", path: "/resources" }, { name: series.hub.name, path: `/article/${series.hub.sf_id}` }]
+			: ownParts.length > 0 ? [{ name: "Resources", path: "/resources" }] : [];
+
 	const bodyClass = "article-body min-h-[300px]";
 	const body = bodyType === "HTML" && hasHtml ? (
 		<div className={bodyClass} onClick={onBodyClick} dangerouslySetInnerHTML={{ __html: article.html_body! }} />
@@ -378,6 +388,14 @@ export default function ArticlePage() {
 
 	return (
 		<div className="article-v2 bg-white relative">
+			<JsonLd data={articleSchema({
+				headline: article.name,
+				description: metaDescription(article),
+				path: articlePath,
+				image: article.splash_image_url ?? undefined,
+				author: [article.author_first_name, article.author_last_name].filter(Boolean).join(" ") || undefined,
+			})} />
+			<JsonLd data={breadcrumbSchema([...sectionCrumbs, { name: article.name, path: articlePath }])} />
 			{/* Top section */}
 			<section id="article-hero" className="bg-gradient-to-br from-black to-wsm-cliff relative overflow-hidden">
 				<div className="pt-28 pb-12 lg:pt-36 lg:pb-16 relative z-10">

@@ -2,12 +2,14 @@ import type { Route } from "./+types/mountain-guide-services";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta, SITE_URL } from "~/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "~/lib/structuredData";
+import JsonLd from "~/components/JsonLd";
 import SimplePillSection from "~/components/SimplePillSection";
 import { CERTIFICATIONS } from "~/lib/certifications";
 
-const TITLE = "Salesforce Consulting | We Summit Mountains";
+const TITLE = "Salesforce Consulting in Dallas, TX | We Summit Mountains";
 const DESCRIPTION =
-	"Salesforce Consulting: expert guidance on a flexible engagement designed to keep your org growing.";
+	"Fractional Salesforce consulting from a certified, US-based team in Dallas. We plan, build and support Sales Cloud, Service Cloud, Agentforce and more.";
 
 export function meta({}: Route.MetaArgs) {
 	return buildMeta({ title: TITLE, description: DESCRIPTION, path: "/salesforce-consulting" });
@@ -16,6 +18,8 @@ export function meta({}: Route.MetaArgs) {
 export default function MountainGuideServices() {
 	return (
 		<>
+			<JsonLd data={serviceSchema({ name: "Salesforce Consulting", description: DESCRIPTION, path: "/salesforce-consulting" })} />
+			<JsonLd data={breadcrumbSchema([{ name: "What We Do", path: "/expertise" }, { name: "Salesforce Consulting", path: "/salesforce-consulting" }])} />
 			<PageHero />
 			<WhatWeDoSection />
 			<WhatsIncludedSection />

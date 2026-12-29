@@ -3,14 +3,16 @@ import { useLoaderData } from "react-router";
 import ParticleDots from "~/components/ParticleDots";
 import { MOUNTAIN_POINTS_PATH } from "~/lib/svgPaths";
 import { buildMeta } from "~/lib/seo";
+import { breadcrumbSchema, serviceSchema } from "~/lib/structuredData";
+import JsonLd from "~/components/JsonLd";
 import SectionHeaderText from "~/components/SectionHeaderText";
 import ArticleCardSection from "~/components/ArticleCardSection";
 import type { ArticleRef } from "~/lib/types";
 import { articleRefToCardData } from "~/lib/types";
 
-const TITLE = "AI Consulting | We Summit Mountains";
+const TITLE = "AI Consulting in Dallas, TX | We Summit Mountains";
 const DESCRIPTION =
-	"On-premise and cloud-based AI implementation — agentic workflows, data analysis, chatbots with tools, document processing, and more.";
+	"AI consulting from a Dallas team: document intelligence, chatbots, Agentforce, workflow automation and LLM integrations, on-premise or in the cloud.";
 
 const AI_ARTICLE_ID = "a05TP00000APBgsYAH";
 
@@ -41,6 +43,8 @@ export default function AiConsulting() {
 
 	return (
 		<>
+			<JsonLd data={serviceSchema({ name: "AI Consulting", description: DESCRIPTION, path: "/ai-consulting" })} />
+			<JsonLd data={breadcrumbSchema([{ name: "What We Do", path: "/expertise" }, { name: "AI Consulting", path: "/ai-consulting" }])} />
 			<PageHero />
 			<WhatWeDoSection articleRefs={articleRefs.slice(0, 6)} />
 			<CapabilitiesSection articleRefs={articleRefs} />
