@@ -18,6 +18,13 @@ const requestHandler = createRequestHandler(
 
 export default {
 	fetch(request, env, ctx) {
+		// One address for each page: the bare domain sends visitors and search engines to www.
+		const url = new URL(request.url);
+		if (url.hostname === "wesummitmountains.com" && (request.method === "GET" || request.method === "HEAD")) {
+			url.hostname = "www.wesummitmountains.com";
+			url.protocol = "https:";
+			return Response.redirect(url.toString(), 301);
+		}
 		return requestHandler(request, {
 			cloudflare: { env, ctx },
 		});

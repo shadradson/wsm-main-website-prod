@@ -2,6 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import type { Route } from "./+types/ai-scrape-test";
 import { useLoaderData } from "react-router";
 
+// A test page: keep it out of search results.
+export function meta() {
+	return [{ title: "AI Scrape Test" }, { name: "robots", content: "noindex, nofollow" }];
+}
+
 export async function loader({ request }: Route.LoaderArgs) {
     // Server-only — not visible to the browser
 
