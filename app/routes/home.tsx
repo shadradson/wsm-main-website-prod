@@ -347,7 +347,7 @@ function HeroSection() {
 						</div>
 					</div>*/}
 					<img
-						src="/images/Mountains Rendered Cutout.png"
+						src="/images/mountains_rendered_cutout.webp"
 						alt=""
 						className="mountains_img"
 					/>
