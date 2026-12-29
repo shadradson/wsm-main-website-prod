@@ -2,18 +2,13 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-# Images: share previews and article pictures
+# Images the pages show: share previews and team photos
 Allow: /api/og
 Allow: /api/assets/
-Allow: /api/article-image/
 # Block trail-param URL multiplication on article pages.
-# The first link from a page on the site (one page name after trail=) stays open, so the case studies can be reached.
+# Only the direct links on the Case Studies page stay open. Longer trails stay blocked.
 Disallow: /*?trail=
-Allow: /*?trail=home$
 Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 Disallow: /*&trail=
 
 Sitemap: https://www.wesummitmountains.com/sitemap.xml
@@ -23,106 +18,42 @@ Sitemap: https://www.wesummitmountains.com/sitemap.xml
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: Amazonbot
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 User-agent: CCBot
 Allow: /
 Disallow: /api/
-Allow: /api/og
-Allow: /api/assets/
-Allow: /api/article-image/
 Disallow: /*?trail=
-Allow: /*?trail=home$
-Allow: /*?trail=case-studies$
-Allow: /*?trail=our-clients$
-Allow: /*?trail=ai-consulting$
-Allow: /*?trail=our-team$
 
 # Low-value SEO/scraping crawlers — blocked entirely
 User-agent: Bytespider

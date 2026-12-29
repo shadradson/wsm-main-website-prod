@@ -2,9 +2,9 @@ import { useState, useEffect, useRef } from "react";
 import type { Route } from "./+types/ai-scrape-test";
 import { useLoaderData } from "react-router";
 
-// A test page: keep it out of search results.
+// Keep this test out of Google and Bing results. The tags name only those two, so the test still works for AI scrapers.
 export function meta() {
-	return [{ title: "AI Scrape Test" }, { name: "robots", content: "noindex, nofollow" }];
+	return [{ name: "googlebot", content: "noindex" }, { name: "bingbot", content: "noindex" }];
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
